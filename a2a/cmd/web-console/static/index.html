@@ -3,39 +3,230 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a73e8'/%3E%3Cpath d='M16 6l8.5 5v10L16 26l-8.5-5V11L16 6z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318191c'/%3E%3Cpath d='M16 6.5l8.2 4.75v9.5L16 25.5l-8.2-4.75v-9.5L16 6.5z' fill='none' stroke='%23f2f3f5' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c7ff5'/%3E%3C/svg%3E" />
     <title>kube-agents</title>
     <style>
       :root {
-        --gcp-blue: #1a73e8;
-        --gcp-blue-hover: #1557b0;
-        --gcp-blue-light: #e8f0fe;
-        --text-primary: #202124;
-        --text-secondary: #5f6368;
-        --text-muted: #80868b;
-        --text: #202124;
-        --text-color: #202124;
-        --text-sub: #5f6368;
-        --bg-page: #f8f9fa;
+        color-scheme: light;
+        --accent: #5b5ce6;
+        --accent-hover: #494ad4;
+        --accent-soft: #eef0ff;
+        --accent-border: #c7cbfb;
+        --gcp-blue: var(--accent);
+        --gcp-blue-hover: var(--accent-hover);
+        --gcp-blue-light: var(--accent-soft);
+
+        --text-primary: #111318;
+        --text-secondary: #525866;
+        --text-muted: #868c98;
+        --text: var(--text-primary);
+        --text-color: var(--text-primary);
+        --text-sub: var(--text-secondary);
+
+        --bg-page: #f6f7f9;
         --bg-surface: #ffffff;
         --bg-card: #ffffff;
-        --border-color: #dadce0;
-        --border-subtle: #f1f3f4;
-        --green-bg: #e6f4ea;
-        --green-text: #137333;
-        --amber-bg: #fef7e0;
-        --amber-text: #b06000;
-        --red-bg: #fce8e6;
-        --red-text: #c5221f;
-        --rail-bg: #1f2b3d;
-        --rail-text: #c9d1dc;
-        --rail-muted: #8a97a8;
-        --rail-hover: #2b3a50;
-        --rail-active: #1a73e8;
+        --bg-subtle: #eff1f5;
+        --bg-hover: #f3f4f6;
+        --bg-elevated: #ffffff;
+
+        --border-color: #e4e6ec;
+        --border-subtle: #eff1f5;
+        --border-strong: #d1d5df;
+
+        --shadow-xs: 0 1px 2px rgba(17, 19, 24, 0.05);
+        --shadow-md: 0 10px 30px rgba(17, 19, 24, 0.1), 0 1px 3px rgba(17, 19, 24, 0.06);
+        --shadow-lg: 0 20px 54px rgba(17, 19, 24, 0.16), 0 2px 6px rgba(17, 19, 24, 0.08);
+        --backdrop-bg: rgba(15, 17, 23, 0.42);
+
+        --btn-primary-bg: #141519;
+        --btn-primary-hover: #272932;
+        --btn-primary-text: #ffffff;
+
+        --green-bg: #ecfdf5;
+        --green-text: #047857;
+        --green-border: #a7f3d0;
+        --green-dot: #10b981;
+        --amber-bg: #fffbeb;
+        --amber-text: #b45309;
+        --amber-border: #fde68a;
+        --warn-fg: var(--amber-text);
+        --red-bg: #fef2f2;
+        --red-text: #b91c1c;
+        --red-border: #fecaca;
+        --purple-bg: #f5f3ff;
+        --purple-text: #6d28d9;
+        --purple-border: #ddd6fe;
+        --cyan-bg: #ecfeff;
+        --cyan-text: #0e7490;
+        --cyan-border: #a5f3fc;
+
+        --code-bg: #141519;
+        --code-bar-bg: #1d1f26;
+        --code-border: #2c2f3a;
+        --code-text: #e5e7eb;
+        --inline-code-bg: #eff1f6;
+        --inline-code-text: #4338ca;
+
+        --rail-bg: #f7f8fa;
+        --rail-border: #e4e6ec;
+        --rail-text: #3b404c;
+        --rail-muted: #767d8c;
+        --rail-hover: #eceef3;
+        --rail-active: #ffffff;
+        --rail-active-text: #111318;
+        --rail-active-border: #dfe2ea;
+
+        --flow-line: #d4d8e2;
+        --flow-pulse: #5b5ce6;
+        --flow-coral: #ea580c;
+
         --font-sans:
-          "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
           sans-serif;
-        --font-mono: "Roboto Mono", monospace;
+        --font-mono:
+          ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo,
+          monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --accent: #7c7ff5;
+          --accent-hover: #9295f8;
+          --accent-soft: rgba(124, 127, 245, 0.14);
+          --accent-border: rgba(124, 127, 245, 0.34);
+
+          --text-primary: #f2f3f5;
+          --text-secondary: #9a9fa9;
+          --text-muted: #686d79;
+
+          --bg-page: #111215;
+          --bg-surface: #17181c;
+          --bg-card: #1c1e23;
+          --bg-subtle: #202229;
+          --bg-hover: #252831;
+          --bg-elevated: #1c1e24;
+
+          --border-color: rgba(255, 255, 255, 0.09);
+          --border-subtle: rgba(255, 255, 255, 0.055);
+          --border-strong: rgba(255, 255, 255, 0.16);
+
+          --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+          --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.35);
+          --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4);
+          --backdrop-bg: rgba(6, 7, 10, 0.68);
+
+          --btn-primary-bg: #f2f3f5;
+          --btn-primary-hover: #ffffff;
+          --btn-primary-text: #111215;
+
+          --green-bg: rgba(16, 185, 129, 0.12);
+          --green-text: #34d399;
+          --green-border: rgba(52, 211, 153, 0.28);
+          --green-dot: #34d399;
+          --amber-bg: rgba(245, 158, 11, 0.13);
+          --amber-text: #fbbf24;
+          --amber-border: rgba(251, 191, 36, 0.28);
+          --red-bg: rgba(239, 68, 68, 0.13);
+          --red-text: #f87171;
+          --red-border: rgba(248, 113, 113, 0.28);
+          --purple-bg: rgba(139, 92, 246, 0.15);
+          --purple-text: #a78bfa;
+          --purple-border: rgba(167, 139, 250, 0.28);
+          --cyan-bg: rgba(6, 182, 212, 0.13);
+          --cyan-text: #22d3ee;
+          --cyan-border: rgba(34, 211, 238, 0.26);
+
+          --code-bg: #0c0d10;
+          --code-bar-bg: #15171c;
+          --code-border: rgba(255, 255, 255, 0.08);
+          --code-text: #e5e7eb;
+          --inline-code-bg: rgba(255, 255, 255, 0.075);
+          --inline-code-text: #c4b5fd;
+
+          --rail-bg: #131418;
+          --rail-border: rgba(255, 255, 255, 0.08);
+          --rail-text: #b7bcc7;
+          --rail-muted: #6f7482;
+          --rail-hover: rgba(255, 255, 255, 0.055);
+          --rail-active: #23252d;
+          --rail-active-text: #f5f6f8;
+          --rail-active-border: rgba(255, 255, 255, 0.12);
+
+          --flow-line: rgba(255, 255, 255, 0.14);
+          --flow-pulse: #7c7ff5;
+          --flow-coral: #fb923c;
+        }
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --accent: #7c7ff5;
+        --accent-hover: #9295f8;
+        --accent-soft: rgba(124, 127, 245, 0.14);
+        --accent-border: rgba(124, 127, 245, 0.34);
+
+        --text-primary: #f2f3f5;
+        --text-secondary: #9a9fa9;
+        --text-muted: #686d79;
+
+        --bg-page: #111215;
+        --bg-surface: #17181c;
+        --bg-card: #1c1e23;
+        --bg-subtle: #202229;
+        --bg-hover: #252831;
+        --bg-elevated: #1c1e24;
+
+        --border-color: rgba(255, 255, 255, 0.09);
+        --border-subtle: rgba(255, 255, 255, 0.055);
+        --border-strong: rgba(255, 255, 255, 0.16);
+
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4);
+        --backdrop-bg: rgba(6, 7, 10, 0.68);
+
+        --btn-primary-bg: #f2f3f5;
+        --btn-primary-hover: #ffffff;
+        --btn-primary-text: #111215;
+
+        --green-bg: rgba(16, 185, 129, 0.12);
+        --green-text: #34d399;
+        --green-border: rgba(52, 211, 153, 0.28);
+        --green-dot: #34d399;
+        --amber-bg: rgba(245, 158, 11, 0.13);
+        --amber-text: #fbbf24;
+        --amber-border: rgba(251, 191, 36, 0.28);
+        --red-bg: rgba(239, 68, 68, 0.13);
+        --red-text: #f87171;
+        --red-border: rgba(248, 113, 113, 0.28);
+        --purple-bg: rgba(139, 92, 246, 0.15);
+        --purple-text: #a78bfa;
+        --purple-border: rgba(167, 139, 250, 0.28);
+        --cyan-bg: rgba(6, 182, 212, 0.13);
+        --cyan-text: #22d3ee;
+        --cyan-border: rgba(34, 211, 238, 0.26);
+
+        --code-bg: #0c0d10;
+        --code-bar-bg: #15171c;
+        --code-border: rgba(255, 255, 255, 0.08);
+        --code-text: #e5e7eb;
+        --inline-code-bg: rgba(255, 255, 255, 0.075);
+        --inline-code-text: #c4b5fd;
+
+        --rail-bg: #131418;
+        --rail-border: rgba(255, 255, 255, 0.08);
+        --rail-text: #b7bcc7;
+        --rail-muted: #6f7482;
+        --rail-hover: rgba(255, 255, 255, 0.055);
+        --rail-active: #23252d;
+        --rail-active-text: #f5f6f8;
+        --rail-active-border: rgba(255, 255, 255, 0.12);
+
+        --flow-line: rgba(255, 255, 255, 0.14);
+        --flow-pulse: #7c7ff5;
+        --flow-coral: #fb923c;
       }
 
       * {
@@ -52,12 +243,33 @@
         flex-direction: column;
         overflow: hidden;
         -webkit-font-smoothing: antialiased;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       }
-      button {
+      button,
+      input,
+      textarea,
+      select {
         font-family: var(--font-sans);
+      }
+      a {
+        color: var(--accent);
       }
       [hidden] {
         display: none !important;
+      }
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
       }
 
       /* The page is one row: the rail, then the workspace. min-height: 0 on
@@ -68,7 +280,7 @@
         flex: 1;
         min-height: 0;
         display: grid;
-        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-columns: 236px minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr);
       }
 
@@ -76,6 +288,7 @@
       .rail {
         background: var(--rail-bg);
         color: var(--rail-text);
+        border-right: 1px solid var(--rail-border);
         display: flex;
         flex-direction: column;
         min-height: 0;
@@ -85,37 +298,43 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 14px 16px;
-        border-bottom: 1px solid #2f3e55;
+        height: 52px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--rail-border);
         flex-shrink: 0;
       }
 
       .brand-logo {
-        height: 28px;
-        width: 28px;
+        height: 26px;
+        width: 26px;
         flex-shrink: 0;
       }
       .workspace-text {
         min-width: 0;
+        flex: 1;
       }
       .workspace-name {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+        line-height: 1.2;
       }
       .workspace-cluster {
-        font-size: 11.5px;
+        font-size: 11px;
+        font-family: var(--font-mono);
         color: var(--rail-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        margin-top: 1px;
       }
 
       .rail-scroll {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
-        padding: 10px 0;
+        padding: 10px 0 14px;
       }
 
       .rail-section {
@@ -126,77 +345,95 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 4px 16px;
-        font-size: 12px;
-        font-weight: 500;
+        padding: 4px 14px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.055em;
+        text-transform: uppercase;
         color: var(--rail-muted);
       }
 
       .rail-add {
         background: transparent;
-        border: none;
-        color: var(--rail-text);
-        font-size: 12px;
+        border: 1px solid transparent;
+        color: var(--rail-muted);
+        font-size: 11.5px;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: 0;
         cursor: pointer;
-        padding: 4px 6px;
-        min-height: 24px;
+        padding: 2px 7px;
+        min-height: 22px;
         display: inline-flex;
         align-items: center;
-        border-radius: 4px;
+        border-radius: 6px;
+        transition: background-color 0.12s, color 0.12s, border-color 0.12s;
       }
 
       .rail-add:hover {
         background: var(--rail-hover);
-        color: #ffffff;
+        border-color: var(--border-color);
+        color: var(--text-primary);
       }
 
       .rail-item {
         display: flex;
         align-items: center;
         gap: 8px;
-        width: 100%;
+        width: calc(100% - 16px);
+        margin: 1px 8px;
         background: transparent;
-        border: none;
+        border: 1px solid transparent;
+        border-radius: 8px;
         color: var(--rail-text);
         text-align: left;
-        font-size: 14px;
-        padding: 5px 16px;
+        font-size: 13px;
+        font-weight: 450;
+        padding: 6px 10px;
         cursor: pointer;
         min-width: 0;
+        transition: background-color 0.12s, color 0.12s, border-color 0.12s;
       }
 
       .rail-item:hover {
         background: var(--rail-hover);
+        color: var(--text-primary);
       }
       .rail-item.active {
         background: var(--rail-active);
-        color: #ffffff;
+        border-color: var(--rail-active-border);
+        color: var(--rail-active-text);
+        font-weight: 550;
+        box-shadow: var(--shadow-xs);
       }
       .rail-item.unread {
-        color: #ffffff;
-        font-weight: 700;
+        color: var(--text-primary);
+        font-weight: 600;
       }
       .rail-item.static {
         cursor: default;
-        color: var(--rail-muted);
-        font-size: 13px;
+        opacity: 0.72;
+        font-size: 12.5px;
       }
       .rail-item.static:hover {
         background: transparent;
+        color: var(--rail-text);
       }
       .rail-item.rail-note {
-        font-size: 12px;
+        font-size: 11.5px;
+        color: var(--rail-muted);
       }
 
       /* With the console door on: a thread's expiry line, and the line under
-         a channel that has older reports than it shows. */
+       the rail heading when the list had no login. */
       .thread-expiry-note {
-        max-width: 860px;
-        margin: 4px auto 8px;
-        width: 100%;
-        font-size: 12px;
-        color: var(--text-secondary);
-        text-align: center;
+        padding: 4px 14px 6px;
+        font-size: 11px;
+        line-height: 1.4;
+        color: var(--rail-muted);
+      }
+      .thread-expiry-note[hidden] {
+        display: none;
       }
 
       .rail-label {
@@ -208,32 +445,42 @@
       }
 
       .rail-count {
-        background: #e8453c;
+        font-size: 10.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        background: var(--accent);
         color: #ffffff;
-        font-size: 11px;
-        font-weight: 700;
-        border-radius: 9px;
-        padding: 1px 7px;
+        padding: 1px 6px;
+        border-radius: 999px;
         flex-shrink: 0;
       }
 
       .rail-time {
-        font-size: 11px;
+        font-size: 10.5px;
+        font-variant-numeric: tabular-nums;
         color: var(--rail-muted);
         flex-shrink: 0;
       }
       .rail-item.active .rail-time {
-        color: #d2e3fc;
+        color: var(--text-secondary);
       }
 
       .thread {
         display: flex;
         align-items: center;
+        margin: 1px 8px;
+        padding-right: 4px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: background-color 0.12s, border-color 0.12s;
       }
-
       .thread .rail-item {
         flex: 1;
+        width: auto;
+        margin: 0;
         padding-right: 4px;
+        border: none;
+        box-shadow: none;
         background: transparent;
       }
       .thread:hover {
@@ -241,110 +488,138 @@
       }
       .thread.active {
         background: var(--rail-active);
+        border-color: var(--rail-active-border);
+        box-shadow: var(--shadow-xs);
+      }
+      .thread.active .rail-item {
+        color: var(--rail-active-text);
+        font-weight: 550;
       }
       .thread.active .thread-remove {
-        color: #d2e3fc;
+        color: var(--text-muted);
       }
 
       .thread-remove {
         background: transparent;
         border: none;
         color: var(--rail-muted);
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 1;
+        padding: 2px 5px;
+        border-radius: 5px;
         cursor: pointer;
-        padding: 0 10px;
-        visibility: hidden;
+        opacity: 0;
+        flex-shrink: 0;
       }
-
       .thread:hover .thread-remove {
-        visibility: visible;
+        opacity: 1;
+      }
+      .thread-remove:hover {
+        color: var(--text-primary);
+        background: var(--bg-subtle);
       }
       .thread-remove:disabled {
-        cursor: not-allowed;
-        opacity: 0.4;
+        opacity: 0;
+        cursor: default;
       }
 
       .thread-dot {
-        width: 8px;
-        height: 8px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
         flex-shrink: 0;
+        background: transparent;
       }
-
       .thread-dot.unread {
-        background: #ffffff;
+        background: var(--accent);
       }
       .thread-dot.busy {
-        background: #fbbc04;
+        background: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-soft);
         animation: pulse 1.2s ease-in-out infinite;
       }
 
       @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
         50% {
           opacity: 0.35;
         }
       }
 
       .rail-foot {
-        border-top: 1px solid #2f3e55;
-        padding: 10px 16px;
+        padding: 10px 12px;
+        border-top: 1px solid var(--rail-border);
         flex-shrink: 0;
       }
 
       .btn-rail {
         width: 100%;
         background: transparent;
-        border: 1px solid #3c4d66;
-        color: var(--rail-text);
-        border-radius: 6px;
-        padding: 6px 10px;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        border-radius: 8px;
+        padding: 7px 10px;
         font-size: 12px;
+        font-weight: 500;
         cursor: pointer;
+        transition: background-color 0.12s, color 0.12s, border-color 0.12s;
       }
-
       .btn-rail:hover:not(:disabled) {
-        background: var(--rail-hover);
+        background: var(--bg-surface);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
       }
       .btn-rail:disabled {
-        cursor: not-allowed;
-        opacity: 0.6;
+        cursor: default;
+        opacity: 0.55;
       }
 
-      /* Workspace: top bar, metrics banner, then the panes. */
+      /* Workspace: top bar, metrics banner, flow card, then the panes. */
       .workspace {
         display: flex;
         flex-direction: column;
         min-height: 0;
         min-width: 0;
+        background: var(--bg-page);
       }
 
       .topbar {
         background: var(--bg-surface);
         border-bottom: 1px solid var(--border-color);
-        /* Grows past 52px when the actions wrap onto a second row at
-         narrow widths, rather than clipping the last buttons. */
         min-height: 52px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        padding: 0 20px;
+        gap: 10px;
+        padding: 0 16px;
         flex-shrink: 0;
+        position: relative;
+        z-index: 30;
       }
 
       .view-head {
-        min-width: 140px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 96px;
+        max-width: 190px;
+        flex: 0 1 auto;
       }
       .view-title {
-        font-size: 16px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .view-sub {
-        font-size: 12px;
-        color: var(--text-secondary);
+        font-size: 11px;
+        color: var(--text-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -361,30 +636,401 @@
         flex-shrink: 1;
       }
 
+      /* Magpie-style segmented top navigation pill track */
+      .topbar-seg {
+        display: inline-flex;
+        align-items: center;
+        gap: 1px;
+        padding: 2px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        flex-shrink: 0;
+      }
+
+      .topbar-seg .btn-secondary {
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 6.5px;
+        padding: 3.5px 8.5px;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        line-height: 1.3;
+        white-space: nowrap;
+        transition: background-color 0.12s, color 0.12s, border-color 0.12s, box-shadow 0.12s;
+      }
+
+      .topbar-seg .btn-secondary:hover {
+        background: var(--bg-hover);
+        border-color: transparent;
+        color: var(--text-primary);
+      }
+
+      .topbar-seg .btn-secondary.active {
+        background: var(--bg-surface);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+        font-weight: 600;
+        box-shadow: var(--shadow-xs);
+      }
+
+      .topbar-divider {
+        width: 1px;
+        height: 18px;
+        background: var(--border-color);
+        flex-shrink: 0;
+      }
+
+      /* Hidden native selects kept synced for tests and accessibility */
+      .sr-only-controls {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Magpie-style Model & Effort Trigger + Floating Picker Popover */
+      .magpie-model-wrap {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .magpie-model-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 29px;
+        padding: 0 8px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+        max-width: 224px;
+        transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
+      }
+
+      .magpie-model-trigger:hover,
+      .magpie-model-trigger[aria-expanded="true"] {
+        border-color: var(--accent-border);
+        background: var(--bg-hover);
+      }
+
+      .magpie-model-trigger[aria-expanded="true"] {
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      .magpie-model-glyph {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .magpie-model-name {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 550;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 136px;
+      }
+
+      .magpie-effort-chip {
+        font-size: 10.5px;
+        font-weight: 550;
+        color: var(--text-secondary);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-subtle);
+        border-radius: 5px;
+        padding: 1px 6px;
+        flex-shrink: 0;
+      }
+
+      .magpie-chevron {
+        width: 12px;
+        height: 12px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .magpie-popover {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        width: 380px;
+        max-width: calc(100vw - 24px);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        box-shadow: var(--shadow-lg);
+        z-index: 80;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .magpie-pop-head {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--bg-surface);
+      }
+
+      .magpie-pop-search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 6px 10px;
+      }
+
+      .magpie-pop-search-wrap:focus-within {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-soft);
+      }
+
+      .magpie-pop-search {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-primary);
+        font-size: 12.5px;
+      }
+
+      .magpie-pop-search::placeholder {
+        color: var(--text-muted);
+      }
+
+      .magpie-effort-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .magpie-effort-title {
+        font-size: 11px;
+        font-weight: 550;
+        color: var(--text-muted);
+      }
+
+      .magpie-effort-seg {
+        display: inline-flex;
+        gap: 2px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        padding: 2px;
+      }
+
+      .magpie-effort-btn {
+        background: transparent;
+        border: none;
+        border-radius: 5px;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: background-color 0.1s, color 0.1s;
+      }
+
+      .magpie-effort-btn:hover:not(:disabled) {
+        color: var(--text-primary);
+      }
+
+      .magpie-effort-btn.active {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-weight: 600;
+        box-shadow: var(--shadow-xs);
+      }
+
+      .magpie-effort-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .magpie-pop-body {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        max-height: 310px;
+        min-height: 112px;
+      }
+
+      .magpie-provider-rail {
+        border-right: 1px solid var(--border-subtle);
+        padding: 8px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        background: var(--rail-bg);
+      }
+
+      .magpie-prov-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+        transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+      }
+
+      .magpie-prov-btn:hover {
+        background: var(--bg-hover);
+        color: var(--text-primary);
+      }
+
+      .magpie-prov-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: var(--accent);
+      }
+
+      .magpie-model-list {
+        overflow-y: auto;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .magpie-model-group {
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        padding: 8px 8px 4px;
+      }
+
+      .magpie-model-group:first-child {
+        padding-top: 4px;
+      }
+
+      .magpie-model-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 7px 9px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-primary);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.1s, border-color 0.1s;
+      }
+
+      .magpie-model-row:hover {
+        background: var(--bg-hover);
+      }
+
+      .magpie-model-row.active {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+      }
+
+      .magpie-model-row-main {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .magpie-model-row-title {
+        font-size: 12.5px;
+        font-weight: 550;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .magpie-model-row-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .magpie-model-check {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .magpie-pop-foot {
+        padding: 7px 10px;
+        border-top: 1px solid var(--border-subtle);
+        background: var(--rail-bg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
       .badge {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 12px;
+        gap: 5px;
+        font-size: 11px;
         font-weight: 500;
-        padding: 4px 10px;
-        border-radius: 12px;
+        height: 28px;
+        padding: 0 8.5px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .badge-dot {
-        width: 7px;
-        height: 7px;
+        width: 6.5px;
+        height: 6.5px;
         border-radius: 50%;
+        flex-shrink: 0;
       }
       .badge-green {
         background: var(--green-bg);
+        border-color: var(--green-border);
         color: var(--green-text);
       }
       .badge-green .badge-dot {
-        background: var(--green-text);
+        background: var(--green-dot);
+        box-shadow: 0 0 0 2px var(--green-bg);
       }
       .badge-amber {
         background: var(--amber-bg);
+        border-color: var(--amber-border);
         color: var(--amber-text);
       }
       .badge-amber .badge-dot {
@@ -392,13 +1038,15 @@
       }
       .badge-red {
         background: var(--red-bg);
+        border-color: var(--red-border);
         color: var(--red-text);
       }
       .badge-red .badge-dot {
         background: var(--red-text);
       }
       .badge-grey {
-        background: var(--border-subtle);
+        background: var(--bg-subtle);
+        border-color: var(--border-color);
         color: var(--text-secondary);
       }
       .badge-grey .badge-dot {
@@ -408,18 +1056,139 @@
       .btn-secondary {
         background: var(--bg-surface);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 4px 9px;
+        border-radius: 8px;
+        padding: 5px 10px;
         font-size: 12px;
+        font-weight: 500;
         color: var(--text-primary);
         cursor: pointer;
         flex-shrink: 0;
+        transition: background-color 0.12s, border-color 0.12s, color 0.12s;
       }
 
       .btn-secondary:hover {
-        background: var(--gcp-blue-light);
-        border-color: #aecbfa;
-        color: var(--gcp-blue);
+        background: var(--bg-hover);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .btn-icon-only {
+        width: 29px;
+        height: 29px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-surface);
+        color: var(--text-secondary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+      }
+
+      .btn-icon-only:hover,
+      .btn-icon-only[aria-expanded="true"] {
+        background: var(--bg-hover);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .btn-icon-only svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      #theme-icon-sun {
+        display: none;
+      }
+      [data-theme="dark"] #theme-icon-sun {
+        display: block;
+      }
+      [data-theme="dark"] #theme-icon-moon {
+        display: none;
+      }
+
+      /* Overflow utility menu inside header */
+      .more-menu-wrap {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .more-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        width: 228px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        padding: 5px;
+        z-index: 75;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .more-menu-sep {
+        height: 1px;
+        background: var(--border-subtle);
+        margin: 4px 6px;
+      }
+
+      .more-menu-label {
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        padding: 5px 9px 3px;
+      }
+
+      .more-menu .btn-icon-toggle,
+      .more-menu .btn-secondary,
+      .more-menu .dropdown-item {
+        width: 100%;
+        justify-content: space-between;
+        border: none;
+        background: transparent;
+        border-radius: 7px;
+        padding: 7px 9px;
+        font-size: 12.5px;
+        font-weight: 450;
+        color: var(--text-primary);
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .more-menu .btn-icon-toggle:hover,
+      .more-menu .btn-secondary:hover,
+      .more-menu .dropdown-item:hover {
+        background: var(--bg-hover);
+        color: var(--text-primary);
+      }
+
+      .more-menu .btn-icon-toggle.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 550;
+      }
+
+      .more-menu .dropdown-wrap {
+        position: static;
+      }
+
+      .more-menu .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        padding: 0 0 0 8px;
+        min-width: 0;
       }
 
       /* Metrics banner. It spans the centre and right panes. */
@@ -432,27 +1201,35 @@
       }
 
       .tile {
-        padding: 8px 20px;
+        padding: 10px 18px;
         border-right: 1px solid var(--border-subtle);
         min-width: 0;
+        transition: background-color 0.12s;
       }
 
       .tile:last-child {
         border-right: none;
       }
 
+      #tile-model:hover {
+        background: var(--bg-hover);
+      }
+
       .tile-label {
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--text-secondary);
+        font-size: 10px;
+        font-weight: 650;
+        color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.06em;
       }
 
       .tile-value {
-        font-size: 15px;
-        font-weight: 500;
-        margin-top: 1px;
+        font-size: 14.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+        margin-top: 2px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -460,7 +1237,9 @@
 
       .tile-sub {
         font-size: 11px;
+        font-variant-numeric: tabular-nums;
         color: var(--text-muted);
+        margin-top: 1px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -468,6 +1247,289 @@
 
       .tile-sub.warn {
         color: var(--amber-text);
+      }
+
+      .tile-bar {
+        margin-top: 5px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--bg-subtle);
+        overflow: hidden;
+        display: flex;
+      }
+
+      .tile-bar-in {
+        background: var(--accent);
+        height: 100%;
+        transition: width 0.3s ease;
+      }
+
+      .tile-bar-out {
+        background: var(--green-dot);
+        height: 100%;
+        transition: width 0.3s ease;
+      }
+
+      /* Magpie-inspired Live Harness Flow Panel */
+      .flow-panel {
+        padding: 12px 18px;
+        background: var(--bg-page);
+        border-bottom: 1px solid var(--border-color);
+        flex-shrink: 0;
+      }
+
+      .flow-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: var(--shadow-xs);
+        max-width: 1060px;
+        margin: 0 auto;
+      }
+
+      .flow-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .flow-head-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .flow-kicker {
+        font-size: 10.5px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .flow-live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green-dot);
+        flex-shrink: 0;
+      }
+
+      .flow-caption {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .flow-head-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .flow-meta-stat {
+        font-size: 11px;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+      }
+
+      .flow-diagram {
+        display: grid;
+        grid-template-columns: minmax(175px, 224px) 38px minmax(162px, 198px) 46px minmax(240px, 1fr);
+        align-items: center;
+        gap: 0;
+      }
+
+      .flow-node {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 11px;
+        padding: 10px 12px;
+        min-width: 0;
+      }
+
+      .flow-hub {
+        background: var(--bg-card);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 11px 13px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        box-shadow: var(--shadow-xs);
+      }
+
+      .flow-hub.flow-active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      .flow-hub-icon {
+        width: 20px;
+        height: 20px;
+        margin-bottom: 1px;
+      }
+      .flow-hub-title {
+        font-size: 12.5px;
+        font-weight: 650;
+        color: var(--text-primary);
+      }
+
+      .flow-hub-sub {
+        font-size: 10.5px;
+        font-family: var(--font-mono);
+        color: var(--text-muted);
+      }
+
+      .flow-hub-pill {
+        margin-top: 2px;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
+      }
+
+      .flow-connector {
+        width: 100%;
+        height: 110px;
+        display: block;
+        overflow: visible;
+      }
+
+      .flow-path {
+        fill: none;
+        stroke: var(--flow-line);
+        stroke-width: 1.4;
+      }
+
+      .flow-path-accent {
+        fill: none;
+        stroke: var(--flow-pulse);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+        opacity: 0.72;
+      }
+
+      .flow-panel.is-streaming .flow-path-accent {
+        opacity: 1;
+        stroke: var(--flow-coral);
+        animation: flow-dash 0.85s linear infinite;
+      }
+
+      @keyframes flow-dash {
+        to {
+          stroke-dashoffset: -16;
+        }
+      }
+
+      .flow-routes {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .flow-route {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 7px 11px;
+        border-radius: 9px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.12s, background-color 0.12s;
+      }
+
+      .flow-route:hover {
+        border-color: var(--accent-border);
+        background: var(--bg-hover);
+      }
+
+      .flow-route.primary {
+        border-color: var(--border-strong);
+      }
+
+      .flow-route-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .flow-route-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--accent);
+      }
+
+      .flow-route-dot.green {
+        background: var(--green-dot);
+      }
+
+      .flow-route-dot.purple {
+        background: var(--purple-text);
+      }
+
+      .flow-route-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-primary);
+        flex-shrink: 0;
+      }
+
+      .flow-route-detail {
+        font-size: 11.5px;
+        font-family: var(--font-mono);
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .flow-route-tag {
+        font-size: 10.5px;
+        font-family: var(--font-mono);
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .flow-ingress-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--text-primary);
+        font-weight: 550;
+      }
+
+      .flow-ingress-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 4px;
+        font-family: var(--font-mono);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .panes {
@@ -486,7 +1548,7 @@
         display: flex;
         flex-direction: column;
         min-height: 0;
-        background: var(--bg-surface);
+        background: var(--bg-page);
         position: relative;
       }
 
@@ -495,6 +1557,7 @@
         display: flex;
         flex-direction: column;
         min-height: 0;
+        position: relative;
       }
 
       /* Channel feed: posts, newest at the bottom. */
@@ -502,27 +1565,35 @@
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
-        padding: 16px 20px;
+        padding: 16px 20px 20px;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 8px;
       }
 
       .post {
         display: flex;
         gap: 12px;
-        padding: 10px 12px;
-        border-radius: 8px;
+        padding: 12px 15px;
+        border-radius: 12px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        max-width: 920px;
+        width: 100%;
+        margin: 0 auto;
+        transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
       }
-
       .post:hover {
-        background: var(--bg-page);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-xs);
       }
       .post.selected {
-        background: var(--gcp-blue-light);
+        background: var(--bg-surface);
+        border-color: var(--accent-border);
+        box-shadow: 0 0 0 3px var(--accent-soft);
       }
       .post.unread .post-subject {
-        font-weight: 700;
+        font-weight: 650;
       }
 
       .post-main {
@@ -531,36 +1602,42 @@
       }
       .post-head {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         gap: 8px;
       }
       .post-author {
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
+        color: var(--text-primary);
       }
       .post-time {
         font-size: 11px;
+        font-variant-numeric: tabular-nums;
         color: var(--text-muted);
       }
       .post-new {
         font-size: 10px;
-        font-weight: 700;
-        color: #ffffff;
-        background: #e8453c;
-        border-radius: 4px;
-        padding: 0 5px;
+        font-weight: 650;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        padding: 1px 7px;
+        border-radius: 999px;
       }
+
       .post-subject {
-        font-size: 14px;
-        margin-top: 2px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        margin-top: 3px;
+        color: var(--text-primary);
         word-break: break-word;
       }
       .post-subject.muted {
-        color: var(--text-muted);
-        font-style: italic;
+        color: var(--text-secondary);
       }
+
       .post-reply {
-        font-size: 13px;
+        font-size: 12.5px;
         color: var(--text-secondary);
         margin-top: 4px;
         white-space: nowrap;
@@ -569,81 +1646,84 @@
       }
       .post-reply b {
         color: var(--text-primary);
-        font-weight: 500;
+        font-weight: 550;
       }
+
       .post-foot {
         display: flex;
         align-items: center;
         gap: 10px;
-        margin-top: 6px;
+        margin-top: 8px;
+        font-size: 12px;
       }
-
       .post-open {
-        background: transparent;
-        border: 1px solid transparent;
-        color: var(--gcp-blue);
-        font-size: 12.5px;
-        font-weight: 500;
-        padding: 2px 6px;
-        margin-left: -6px;
-        border-radius: 4px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 11.5px;
+        font-weight: 550;
         cursor: pointer;
+        padding: 3px 9px;
+        border-radius: 6px;
+        transition: background-color 0.12s, border-color 0.12s, color 0.12s;
       }
-
       .post-open:hover {
-        border-color: #aecbfa;
-        background: var(--bg-surface);
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: var(--accent);
       }
       .post-last {
-        font-size: 11px;
         color: var(--text-muted);
+        font-size: 11.5px;
       }
 
       .new-posts-pill {
         position: absolute;
+        bottom: 16px;
         left: 50%;
-        bottom: 18px;
         transform: translateX(-50%);
-        background: var(--gcp-blue);
-        color: #ffffff;
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
         border: none;
-        border-radius: 16px;
-        padding: 6px 14px;
-        font-size: 12.5px;
-        font-weight: 500;
-        box-shadow: 0 2px 6px rgba(60, 64, 67, 0.3);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 550;
+        box-shadow: var(--shadow-md);
         cursor: pointer;
       }
 
       .prompt-chips-bar {
         padding: 10px 20px;
-        border-bottom: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-color);
+        background: var(--bg-surface);
         display: flex;
-        gap: 8px;
+        gap: 6px;
         overflow-x: auto;
         white-space: nowrap;
         flex-shrink: 0;
       }
 
       .chip {
-        background: var(--bg-page);
+        background: var(--bg-subtle);
         border: 1px solid var(--border-color);
-        border-radius: 16px;
+        border-radius: 999px;
         padding: 5px 12px;
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 500;
-        color: var(--text-primary);
+        color: var(--text-secondary);
         cursor: pointer;
+        transition: background-color 0.12s, border-color 0.12s, color 0.12s;
       }
 
       .chip:disabled {
         cursor: not-allowed;
-        opacity: 0.5;
+        opacity: 0.45;
       }
       .chip:hover:not(:disabled) {
-        background: var(--gcp-blue-light);
-        color: var(--gcp-blue);
-        border-color: #aecbfa;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent-border);
       }
 
       .chat-stream {
@@ -653,41 +1733,49 @@
         padding: 20px 24px;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 16px;
       }
 
       .message-row {
         display: flex;
         gap: 12px;
-        max-width: 860px;
+        max-width: 840px;
         margin: 0 auto;
         width: 100%;
       }
 
       .avatar {
-        width: 32px;
-        height: 32px;
-        border-radius: 6px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        font-size: 14px;
-        font-weight: 700;
-        color: #ffffff;
+        font-size: 12px;
+        font-weight: 650;
+        border: 1px solid var(--border-color);
       }
 
       .avatar-agent {
-        background: linear-gradient(135deg, #4285f4, #34a853);
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: var(--accent);
       }
       .avatar-user {
-        background: #70757a;
+        background: var(--bg-subtle);
+        border-color: var(--border-color);
+        color: var(--text-secondary);
       }
       .avatar-alert {
-        background: #ea4335;
+        background: var(--red-bg);
+        border-color: var(--red-border);
+        color: var(--red-text);
       }
       .avatar-cron {
-        background: #9334e6;
+        background: var(--purple-bg);
+        border-color: var(--purple-border);
+        color: var(--purple-text);
       }
 
       .message-content {
@@ -704,46 +1792,52 @@
       }
       .message-author {
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
+        color: var(--text-primary);
       }
       .message-time {
         font-size: 11px;
+        font-variant-numeric: tabular-nums;
         color: var(--text-muted);
       }
 
       .source-tag {
         font-size: 10px;
         font-family: var(--font-mono);
-        background: var(--border-subtle);
-        color: var(--text-secondary);
-        padding: 2px 6px;
-        border-radius: 4px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        padding: 1px 6px;
+        border-radius: 5px;
       }
 
       .message-bubble {
-        font-size: 14px;
-        line-height: 1.55;
+        font-size: 13.75px;
+        line-height: 1.6;
+        color: var(--text-primary);
         word-break: break-word;
       }
 
       .message-bubble pre {
-        background: #202124;
-        color: #e8eaed;
-        padding: 10px 12px;
-        border-radius: 6px;
+        background: var(--code-bg);
+        color: var(--code-text);
+        padding: 11px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--code-border);
         overflow-x: auto;
         font-family: var(--font-mono);
         font-size: 12px;
+        line-height: 1.5;
         margin: 8px 0;
       }
 
       .message-bubble code {
         font-family: var(--font-mono);
         font-size: 12px;
-        background: #f1f3f4;
-        color: #b06000;
-        padding: 2px 5px;
-        border-radius: 3px;
+        background: var(--inline-code-bg);
+        color: var(--inline-code-text);
+        padding: 1.5px 5px;
+        border-radius: 5px;
       }
 
       .message-bubble pre code {
@@ -760,9 +1854,8 @@
 
       /* The one-line live status of a running turn, plus its steps timeline. */
       .status-line {
-        font-size: 13px;
+        font-size: 12.5px;
         color: var(--text-secondary);
-        font-style: italic;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -786,31 +1879,31 @@
       .turn-steps-summary {
         margin: 6px 0 8px;
         border: 1px solid var(--border-color);
-        border-radius: 6px;
-        background: var(--bg-page);
-        padding: 6px 10px;
+        border-radius: 10px;
+        background: var(--bg-surface);
+        padding: 8px 12px;
         font-size: 12.5px;
       }
 
       .turn-steps-summary > summary {
         cursor: pointer;
         color: var(--text-secondary);
-        font-weight: 500;
+        font-weight: 550;
         user-select: none;
       }
 
       .turn-steps-summary[open] > summary {
-        margin-bottom: 6px;
-        padding-bottom: 4px;
-        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border-subtle);
       }
 
       .step-row {
         display: flex;
         align-items: baseline;
-        gap: 7px;
-        padding: 2px 0;
-        line-height: 1.4;
+        gap: 8px;
+        padding: 3px 0;
+        line-height: 1.45;
       }
 
       .step-icon {
@@ -823,7 +1916,7 @@
       }
 
       .step-icon.running {
-        color: var(--gcp-blue);
+        color: var(--accent);
         animation: pulse 1s ease-in-out infinite;
       }
       .step-icon.done {
@@ -844,7 +1937,7 @@
         color: var(--text-secondary);
       }
       .step-detail {
-        color: var(--text-secondary);
+        color: var(--text-muted);
         font-family: var(--font-mono);
         font-size: 11.5px;
         white-space: nowrap;
@@ -860,28 +1953,28 @@
       /* Compact cards for event_watcher, scheduler, and kanban messages. */
       .msg-card {
         border: 1px solid var(--border-color);
-        border-left: 3px solid var(--gcp-blue);
-        border-radius: 6px;
-        background: var(--bg-page);
-        padding: 10px 12px;
+        border-left: 3px solid var(--accent);
+        border-radius: 10px;
+        background: var(--bg-surface);
+        padding: 11px 14px;
         display: flex;
         flex-direction: column;
         gap: 6px;
       }
 
       .msg-card-alert {
-        border-left-color: #ea4335;
+        border-left-color: var(--red-text);
       }
       .msg-card-cron {
-        border-left-color: #9334e6;
+        border-left-color: var(--purple-text);
       }
       .msg-card-kanban {
-        border-left-color: #34a853;
-        background: #f6fbf8;
+        border-left-color: var(--green-dot);
+        background: var(--bg-surface);
       }
 
       .msg-card-title {
-        font-weight: 700;
+        font-weight: 600;
         font-size: 13.5px;
         color: var(--text-primary);
       }
@@ -897,16 +1990,17 @@
       .msg-card-grid {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        gap: 3px 10px;
+        gap: 4px 12px;
         font-size: 12.5px;
       }
 
       .msg-card-grid dt {
-        color: var(--text-secondary);
+        color: var(--text-muted);
         font-weight: 500;
       }
       .msg-card-grid dd {
         min-width: 0;
+        color: var(--text-primary);
         word-break: break-word;
       }
 
@@ -917,16 +2011,16 @@
 
       .prompt-details > summary {
         cursor: pointer;
-        color: var(--gcp-blue);
+        color: var(--accent);
         font-weight: 500;
         user-select: none;
       }
 
       .prompt-raw {
         margin-top: 6px;
-        padding: 8px 10px;
-        border-radius: 6px;
-        background: var(--bg-surface);
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: var(--bg-page);
         border: 1px solid var(--border-color);
         max-height: 260px;
         overflow-y: auto;
@@ -934,52 +2028,62 @@
       }
 
       .composer {
-        padding: 12px 20px;
+        padding: 12px 20px 14px;
         border-top: 1px solid var(--border-color);
         display: flex;
         gap: 10px;
         align-items: flex-end;
         flex-shrink: 0;
         background: var(--bg-surface);
+        position: relative;
       }
 
       .input-box {
         flex: 1;
         min-height: 44px;
         max-height: 120px;
+        background: var(--bg-page);
+        color: var(--text-primary);
         border: 1px solid var(--border-color);
-        border-radius: 8px;
+        border-radius: 11px;
         padding: 11px 14px;
         font-family: var(--font-sans);
-        font-size: 14px;
-        line-height: 1.4;
+        font-size: 13.5px;
+        line-height: 1.45;
         outline: none;
         resize: none;
+        transition: border-color 0.14s, box-shadow 0.14s, background-color 0.14s;
+      }
+
+      .input-box::placeholder {
+        color: var(--text-muted);
       }
 
       .input-box:focus {
-        border-color: var(--gcp-blue);
-        box-shadow: 0 0 0 2px var(--gcp-blue-light);
+        background: var(--bg-surface);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
       }
 
       .btn-send {
         height: 44px;
-        padding: 0 20px;
-        background: var(--gcp-blue);
-        color: #ffffff;
+        padding: 0 18px;
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
         border: none;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 500;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 600;
         cursor: pointer;
         flex-shrink: 0;
+        transition: background-color 0.12s, opacity 0.12s;
       }
 
-      .btn-send:hover {
-        background: var(--gcp-blue-hover);
+      .btn-send:hover:not(:disabled) {
+        background: var(--btn-primary-hover);
       }
       .btn-send:disabled {
-        background: #dadce0;
+        opacity: 0.35;
         cursor: not-allowed;
       }
 
@@ -997,18 +2101,19 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 10px 16px;
+        padding: 12px 16px;
         border-bottom: 1px solid var(--border-color);
         flex-shrink: 0;
       }
 
       .side-title {
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 600;
+        color: var(--text-primary);
       }
       .side-sub {
         font-size: 11.5px;
-        color: var(--text-secondary);
+        color: var(--text-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1020,18 +2125,23 @@
 
       .btn-close {
         background: transparent;
-        border: none;
-        font-size: 20px;
+        border: 1px solid transparent;
+        font-size: 18px;
         line-height: 1;
-        color: var(--text-secondary);
+        color: var(--text-muted);
         cursor: pointer;
-        padding: 2px 6px;
-        border-radius: 4px;
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 7px;
         flex-shrink: 0;
       }
 
       .btn-close:hover {
-        background: var(--border-subtle);
+        background: var(--bg-hover);
+        color: var(--text-primary);
       }
 
       .side-body {
@@ -1041,31 +2151,31 @@
         padding: 16px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
       }
 
       .side-body .message-bubble {
         font-size: 13px;
       }
       .side-pane .composer {
-        padding: 10px 16px;
+        padding: 10px 14px;
       }
 
       .about {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
-        padding: 16px;
+        padding: 14px 16px 20px;
         font-size: 13px;
       }
 
       .about h3 {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--text-secondary);
+        font-size: 10.5px;
+        font-weight: 650;
+        color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.4px;
-        margin: 14px 0 4px;
+        letter-spacing: 0.06em;
+        margin: 16px 0 6px;
       }
 
       .about h3:first-child {
@@ -1079,6 +2189,7 @@
       .about dd {
         font-family: var(--font-mono);
         font-size: 12px;
+        color: var(--text-primary);
         word-break: break-all;
       }
 
@@ -1086,22 +2197,24 @@
         display: flex;
         flex-wrap: wrap;
         gap: 4px;
-        margin-top: 3px;
+        margin-top: 4px;
       }
 
       .role-chip {
-        background: var(--gcp-blue-light);
-        color: var(--gcp-blue);
-        border-radius: 10px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        border-radius: 999px;
         padding: 2px 8px;
         font-size: 11px;
+        font-weight: 500;
       }
 
       .about-caption {
         margin-top: 10px;
         font-size: 11.5px;
         color: var(--text-muted);
-        line-height: 1.45;
+        line-height: 1.5;
       }
 
       .empty-state {
@@ -1116,58 +2229,62 @@
         font-size: 13px;
       }
 
-      /* ---- Scion-inspired Native Chat additions ---- */
-
-      /* Rail filter bar (All / Unread) and Pinned group */
+      /* ---- Rail filter bar (All / Unread) and Pinned group ---- */
       .rail-filter-bar {
         display: flex;
-        gap: 4px;
-        padding: 0 16px 8px;
-        border-bottom: 1px solid #28364a;
-        margin-bottom: 10px;
+        gap: 2px;
+        padding: 3px;
+        margin: 0 10px 12px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
       }
 
       .rail-filter-btn {
         flex: 1;
-        background: #172130;
-        border: 1px solid #2f3e55;
+        background: transparent;
+        border: 1px solid transparent;
         color: var(--rail-muted);
         font-size: 11.5px;
         font-weight: 500;
         padding: 4px 8px;
-        border-radius: 5px;
+        border-radius: 6px;
         cursor: pointer;
+        transition: background-color 0.12s, color 0.12s, box-shadow 0.12s;
       }
 
       .rail-filter-btn:hover {
-        color: #ffffff;
-        background: var(--rail-hover);
+        color: var(--text-primary);
       }
       .rail-filter-btn.active {
-        background: var(--rail-active);
-        border-color: var(--rail-active);
-        color: #ffffff;
+        background: var(--bg-surface);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+        font-weight: 600;
+        box-shadow: var(--shadow-xs);
       }
 
       .rail-heading-toggle {
         background: transparent;
         border: none;
         color: var(--rail-muted);
-        font-size: 12px;
-        font-weight: 500;
+        font-size: 10.5px;
+        font-weight: 650;
+        letter-spacing: 0.055em;
+        text-transform: uppercase;
         display: flex;
         align-items: center;
         gap: 5px;
         cursor: pointer;
         padding: 4px 2px;
-        min-height: 24px;
+        min-height: 22px;
       }
 
       .rail-heading-toggle:hover {
-        color: #ffffff;
+        color: var(--text-primary);
       }
       .rail-caret {
-        font-size: 10px;
+        font-size: 9px;
         display: inline-block;
         transition: transform 0.15s ease;
       }
@@ -1194,25 +2311,25 @@
         visibility: visible;
       }
       .thread-pin.pinned {
-        color: #fbbc04;
+        color: var(--amber-text);
       }
       .post-pin {
         color: var(--text-muted);
         visibility: visible;
-        font-size: 12px;
-        padding: 2px 6px;
-        border-radius: 4px;
+        font-size: 11.5px;
+        padding: 3px 7px;
+        border-radius: 6px;
       }
       .post-pin:hover {
-        background: var(--border-subtle);
+        background: var(--bg-subtle);
         color: var(--text-primary);
       }
       .post-pin.pinned {
-        color: #e37400;
-        font-weight: 700;
+        color: var(--amber-text);
+        font-weight: 600;
       }
 
-      /* Topbar quick actions: Search ⌘K, Density, Sound, Export, Agents Roster */
+      /* Topbar controls, model note banner, search & dropdowns */
       .model-select-wrap,
       .reasoning-select-wrap {
         display: inline-flex;
@@ -1220,40 +2337,31 @@
         gap: 6px;
         background: var(--bg-surface);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 3px 8px;
         font-size: 12px;
         flex-shrink: 0;
-        transition:
-          border-color 0.15s,
-          background-color 0.15s;
-      }
-      .model-select-wrap:focus-within,
-      .model-select-wrap:hover,
-      .reasoning-select-wrap:focus-within,
-      .reasoning-select-wrap:hover {
-        border-color: #aecbfa;
-        background: var(--gcp-blue-light);
       }
       .model-select-icon,
       .reasoning-select-icon {
-        font-size: 13px;
+        font-size: 12px;
         line-height: 1;
-        color: var(--gcp-blue);
+        color: var(--accent);
         flex-shrink: 0;
         user-select: none;
       }
       .model-note {
-        margin: 8px 16px 0;
-        padding: 8px 12px;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
+        margin: 10px 18px 0;
+        padding: 10px 14px;
+        border: 1px solid var(--green-border);
+        border-radius: 10px;
         background: var(--green-bg);
         color: var(--text-primary);
         font-size: 12.5px;
       }
       .model-note.failed {
         background: var(--red-bg);
+        border-color: var(--red-border);
       }
       .model-note-head {
         display: flex;
@@ -1272,14 +2380,14 @@
         font-weight: 600;
       }
       .model-note-yaml {
-        margin: 4px 0 6px;
-        padding: 8px;
+        margin: 6px 0 8px;
+        padding: 9px 11px;
         background: var(--bg-surface);
         border: 1px solid var(--border-color);
-        border-radius: 4px;
+        border-radius: 8px;
         font-family: var(--font-mono);
         font-size: 11px;
-        line-height: 1.4;
+        line-height: 1.45;
         overflow: auto;
         max-height: 160px;
       }
@@ -1316,11 +2424,10 @@
         display: inline-block;
         width: 11px;
         height: 11px;
-        border: 2px solid #aecbfa;
-        border-top-color: var(--gcp-blue);
+        border: 2px solid var(--accent-border);
+        border-top-color: var(--accent);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
-        margin-left: 2px;
         flex-shrink: 0;
       }
       @keyframes spin {
@@ -1332,24 +2439,27 @@
       .btn-cmdk {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        background: var(--bg-page);
+        gap: 5px;
+        height: 29px;
+        background: var(--bg-subtle);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 4px 10px;
-        font-size: 12.5px;
+        border-radius: 8px;
+        padding: 0 7px;
+        font-size: 11.5px;
         color: var(--text-secondary);
         cursor: pointer;
+        flex-shrink: 0;
+        transition: border-color 0.12s, background-color 0.12s, color 0.12s;
       }
 
       .btn-cmdk:hover {
-        border-color: #aecbfa;
-        color: var(--gcp-blue);
-        background: var(--gcp-blue-light);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+        background: var(--bg-hover);
       }
       .kbd-hint {
         font-family: var(--font-mono);
-        font-size: 10.5px;
+        font-size: 10px;
         background: var(--bg-surface);
         border: 1px solid var(--border-color);
         border-radius: 4px;
@@ -1360,7 +2470,7 @@
       .btn-icon-toggle {
         background: var(--bg-surface);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 5px 9px;
         font-size: 12px;
         color: var(--text-secondary);
@@ -1371,15 +2481,15 @@
       }
 
       .btn-icon-toggle:hover {
-        background: var(--gcp-blue-light);
-        border-color: #aecbfa;
-        color: var(--gcp-blue);
+        background: var(--bg-hover);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
       }
       .btn-icon-toggle.active {
-        background: var(--gcp-blue-light);
-        border-color: #aecbfa;
-        color: var(--gcp-blue);
-        font-weight: 500;
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: var(--accent);
+        font-weight: 550;
       }
 
       .dropdown-wrap {
@@ -1389,10 +2499,10 @@
         position: absolute;
         right: 0;
         top: calc(100% + 6px);
-        background: var(--bg-surface);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        box-shadow: 0 4px 16px rgba(32, 33, 36, 0.14);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        box-shadow: var(--shadow-md);
         min-width: 190px;
         z-index: 40;
         padding: 4px;
@@ -1407,7 +2517,7 @@
         padding: 7px 10px;
         font-size: 12.5px;
         color: var(--text-primary);
-        border-radius: 5px;
+        border-radius: 6px;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -1415,8 +2525,8 @@
       }
 
       .dropdown-item:hover {
-        background: var(--gcp-blue-light);
-        color: var(--gcp-blue);
+        background: var(--bg-hover);
+        color: var(--text-primary);
       }
 
       /* Compact / Dense mode */
@@ -1435,34 +2545,42 @@
         width: 24px;
         height: 24px;
         font-size: 11px;
-        border-radius: 4px;
+        border-radius: 6px;
       }
       body.dense-mode .message-bubble {
         font-size: 13px;
-        line-height: 1.42;
+        line-height: 1.45;
       }
       body.dense-mode .post {
-        padding: 6px 10px;
+        padding: 8px 12px;
         gap: 9px;
       }
       body.dense-mode .msg-card {
-        padding: 7px 10px;
+        padding: 8px 10px;
         gap: 4px;
       }
+      body.dense-mode .flow-panel {
+        display: none;
+      }
+
       .md-heading {
-        margin: 10px 0 4px;
+        margin: 12px 0 5px;
         font-size: 13.5px;
-        font-weight: 700;
+        font-weight: 650;
+        letter-spacing: -0.01em;
         color: var(--text-primary);
       }
-      .md-heading:first-child { margin-top: 0; }
+      .md-heading:first-child {
+        margin-top: 0;
+      }
       .md-table-wrap {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        margin: 8px 0;
+        margin: 10px 0;
         border: 1px solid var(--border-color);
-        border-radius: 6px;
+        border-radius: 10px;
+        background: var(--bg-surface);
       }
       .md-table {
         width: 100%;
@@ -1472,38 +2590,42 @@
       }
       .md-table th,
       .md-table td {
-        padding: 6px 10px;
+        padding: 8px 12px;
         border-bottom: 1px solid var(--border-subtle);
         vertical-align: top;
       }
       .md-table th {
-        background: #f8f9fa;
-        font-weight: 600;
-        color: var(--text-primary);
+        background: var(--bg-subtle);
+        font-size: 11px;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-secondary);
         white-space: nowrap;
       }
       .md-table tr:last-child td {
         border-bottom: none;
       }
+
       .next-step-chip {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         margin-top: 4px;
-        padding: 4px 10px;
+        padding: 5px 11px;
         border-radius: 999px;
-        border: 1px solid #d2e3fc;
-        background: #f1f6fe;
-        color: #1967d2;
+        border: 1px solid var(--accent-border);
+        background: var(--accent-soft);
+        color: var(--accent);
         font-size: 12px;
         font-weight: 500;
         cursor: pointer;
         text-align: left;
         max-width: 100%;
+        transition: background-color 0.12s, border-color 0.12s;
       }
       .next-step-chip:hover {
-        background: #e8f0fe;
-        border-color: #1a73e8;
+        border-color: var(--accent);
       }
 
       /* Day separator and New messages unread divider */
@@ -1512,13 +2634,13 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        max-width: 860px;
+        max-width: 840px;
         margin: 4px auto;
         width: 100%;
-        font-size: 11px;
-        font-weight: 700;
+        font-size: 10.5px;
+        font-weight: 650;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.06em;
         color: var(--text-muted);
         user-select: none;
       }
@@ -1534,14 +2656,14 @@
       }
 
       .unread-sep {
-        color: #d93025;
+        color: var(--red-text);
       }
       .unread-sep::before,
       .unread-sep::after {
-        background: #f28b82;
+        background: var(--red-border);
       }
 
-      /* Message hover actions & Scion-style inter-agent handoff pill */
+      /* Message hover actions & inter-agent handoff pill */
       .msg-actions {
         margin-left: auto;
         display: inline-flex;
@@ -1555,42 +2677,45 @@
       }
 
       .btn-msg-act {
-        background: var(--bg-page);
+        background: var(--bg-subtle);
         border: 1px solid var(--border-color);
         color: var(--text-secondary);
-        border-radius: 4px;
-        padding: 1px 6px;
+        border-radius: 6px;
+        padding: 2px 8px;
         font-size: 11px;
+        font-weight: 500;
         cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.12s, border-color 0.12s, color 0.12s;
       }
 
       .btn-msg-act:hover {
-        background: var(--gcp-blue-light);
-        color: var(--gcp-blue);
-        border-color: #aecbfa;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent-border);
       }
 
       .mention-pill {
         display: inline-block;
-        background: var(--gcp-blue-light);
-        color: var(--gcp-blue);
+        background: var(--accent-soft);
+        color: var(--accent);
         font-weight: 600;
-        font-size: 12.5px;
+        font-size: 12px;
         padding: 0 6px;
-        border-radius: 10px;
-        border: 1px solid #d2e3fc;
+        border-radius: 6px;
+        border: 1px solid var(--accent-border);
       }
 
       .handoff-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 11.5px;
+        gap: 5px;
+        font-size: 11px;
         font-family: var(--font-mono);
-        background: #eef7f0;
-        color: #137333;
-        border: 1px solid #ceead6;
-        border-radius: 12px;
+        background: var(--green-bg);
+        color: var(--green-text);
+        border: 1px solid var(--green-border);
+        border-radius: 999px;
         padding: 2px 9px;
         width: fit-content;
         max-width: 100%;
@@ -1609,68 +2734,66 @@
       .code-wrap {
         position: relative;
         margin: 8px 0;
+        border-radius: 9px;
+        overflow: hidden;
+        border: 1px solid var(--code-border);
       }
       .code-wrap pre {
         margin: 0;
+        border: none;
+        border-radius: 0;
       }
       .code-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #2d2e31;
-        color: #9aa0a6;
+        background: var(--code-bar-bg);
+        color: #9ca3af;
         font-family: var(--font-mono);
         font-size: 11px;
-        padding: 4px 10px;
-        border-radius: 6px 6px 0 0;
-        border-bottom: 1px solid #3c4043;
-      }
-      .code-wrap pre {
-        border-radius: 0 0 6px 6px;
+        padding: 5px 11px;
+        border-bottom: 1px solid var(--code-border);
       }
       .code-bar-actions {
         display: flex;
         gap: 6px;
       }
       .btn-code-act {
-        background: #3c4043;
-        border: none;
-        color: #e8eaed;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #e5e7eb;
         font-size: 11px;
-        padding: 2px 7px;
-        border-radius: 4px;
+        padding: 2px 8px;
+        border-radius: 5px;
         cursor: pointer;
       }
       .btn-code-act:hover {
-        background: #5f6368;
+        background: rgba(255, 255, 255, 0.16);
       }
 
       /* Composer wrapper with @mention & /slash autocomplete popup */
-      .composer {
-        position: relative;
-      }
       .composer-Ac {
         position: absolute;
         left: 20px;
         bottom: calc(100% + 6px);
-        background: var(--bg-surface);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        box-shadow: 0 6px 20px rgba(32, 33, 36, 0.16);
-        width: min(420px, calc(100% - 40px));
-        max-height: 240px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: 11px;
+        box-shadow: var(--shadow-md);
+        width: min(440px, calc(100% - 40px));
+        max-height: 250px;
         overflow-y: auto;
         z-index: 35;
-        padding: 4px;
+        padding: 5px;
       }
 
       .ac-head {
-        font-size: 10.5px;
-        font-weight: 700;
+        font-size: 10px;
+        font-weight: 650;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.06em;
         color: var(--text-muted);
-        padding: 4px 8px;
+        padding: 5px 8px 3px;
       }
 
       .ac-item {
@@ -1682,15 +2805,16 @@
         background: transparent;
         border: none;
         text-align: left;
-        padding: 6px 8px;
-        border-radius: 5px;
+        padding: 7px 9px;
+        border-radius: 7px;
         cursor: pointer;
         font-size: 12.5px;
+        color: var(--text-primary);
       }
 
       .ac-item:hover,
       .ac-item.active {
-        background: var(--gcp-blue-light);
+        background: var(--accent-soft);
       }
       .ac-item-left {
         display: flex;
@@ -1700,8 +2824,8 @@
       }
       .ac-token {
         font-family: var(--font-mono);
-        font-weight: 700;
-        color: var(--gcp-blue);
+        font-weight: 600;
+        color: var(--accent);
         flex-shrink: 0;
       }
       .ac-desc {
@@ -1718,31 +2842,41 @@
         flex-shrink: 0;
       }
 
-      /* Right sidebar tabs: Agents Roster & About */
+      /* Right sidebar tabs: Agents Roster, Skills, Repos & About */
       .side-tabs {
         display: flex;
-        gap: 4px;
-        padding: 8px 16px 0;
+        gap: 3px;
+        padding: 8px 12px;
         border-bottom: 1px solid var(--border-color);
         background: var(--bg-page);
         flex-shrink: 0;
       }
 
       .side-tab {
+        flex: 1;
         background: transparent;
-        border: none;
-        border-bottom: 2px solid transparent;
-        padding: 6px 10px;
-        font-size: 12.5px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        padding: 5px 6px;
+        font-size: 11.5px;
         font-weight: 500;
         color: var(--text-secondary);
         cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+      }
+
+      .side-tab:hover {
+        color: var(--text-primary);
+        background: var(--bg-hover);
       }
 
       .side-tab.active {
-        color: var(--gcp-blue);
-        border-bottom-color: var(--gcp-blue);
-        font-weight: 700;
+        background: var(--bg-surface);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+        font-weight: 600;
+        box-shadow: var(--shadow-xs);
       }
 
       .roster-list {
@@ -1754,9 +2888,9 @@
 
       .roster-card {
         border: 1px solid var(--border-color);
-        border-radius: 8px;
-        padding: 10px 12px;
-        background: var(--bg-page);
+        border-radius: 10px;
+        padding: 11px 13px;
+        background: var(--bg-card);
         display: flex;
         flex-direction: column;
         gap: 4px;
@@ -1772,7 +2906,7 @@
       .roster-handle {
         font-family: var(--font-mono);
         font-size: 12.5px;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--text-primary);
       }
 
@@ -1792,26 +2926,28 @@
       .roster-act {
         margin-top: 4px;
         align-self: flex-start;
-        background: var(--bg-surface);
+        background: var(--bg-subtle);
         border: 1px solid var(--border-color);
-        border-radius: 5px;
-        padding: 3px 8px;
+        border-radius: 6px;
+        padding: 3px 9px;
         font-size: 11.5px;
-        color: var(--gcp-blue);
+        color: var(--accent);
         cursor: pointer;
-        font-weight: 500;
+        font-weight: 550;
       }
 
       .roster-act:hover {
-        background: var(--gcp-blue-light);
-        border-color: #aecbfa;
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
       }
 
       /* Cmd/Ctrl+K Quick Command Palette & Full-Screen Artifact Modal */
       .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(32, 33, 36, 0.45);
+        background: var(--backdrop-bg);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -1820,10 +2956,10 @@
       }
 
       .palette-box {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-color);
-        border-radius: 10px;
-        box-shadow: 0 12px 36px rgba(32, 33, 36, 0.25);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        box-shadow: var(--shadow-lg);
         width: min(640px, 100%);
         max-height: 75vh;
         display: flex;
@@ -1835,7 +2971,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 12px 16px;
+        padding: 13px 16px;
         border-bottom: 1px solid var(--border-color);
       }
 
@@ -1844,9 +2980,12 @@
         border: none;
         outline: none;
         font-family: var(--font-sans);
-        font-size: 14.5px;
+        font-size: 14px;
         color: var(--text-primary);
         background: transparent;
+      }
+      .palette-input::placeholder {
+        color: var(--text-muted);
       }
 
       .palette-results {
@@ -1857,10 +2996,10 @@
       }
 
       .palette-group {
-        font-size: 10.5px;
-        font-weight: 700;
+        font-size: 10px;
+        font-weight: 650;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.06em;
         color: var(--text-muted);
         padding: 6px 10px 4px;
       }
@@ -1875,7 +3014,7 @@
         border: none;
         text-align: left;
         padding: 8px 10px;
-        border-radius: 6px;
+        border-radius: 8px;
         cursor: pointer;
         font-size: 13px;
         color: var(--text-primary);
@@ -1883,7 +3022,7 @@
 
       .palette-item:hover,
       .palette-item.active {
-        background: var(--gcp-blue-light);
+        background: var(--accent-soft);
       }
       .palette-item-main {
         min-width: 0;
@@ -1894,16 +3033,16 @@
       }
       .palette-item-sub {
         font-size: 11.5px;
-        color: var(--text-secondary);
+        color: var(--text-muted);
         font-family: var(--font-mono);
         flex-shrink: 0;
       }
 
       .artifact-modal-box {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-color);
-        border-radius: 10px;
-        box-shadow: 0 12px 36px rgba(32, 33, 36, 0.28);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        box-shadow: var(--shadow-lg);
         width: min(880px, 100%);
         max-height: 82vh;
         display: flex;
@@ -1915,14 +3054,15 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 18px;
+        padding: 13px 18px;
         border-bottom: 1px solid var(--border-color);
-        background: var(--bg-page);
+        background: var(--bg-surface);
       }
 
       .artifact-modal-title {
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 600;
+        color: var(--text-primary);
       }
       .artifact-modal-body {
         flex: 1 1 auto;
@@ -1931,9 +3071,10 @@
         padding: 18px 22px;
         font-size: 13.5px;
         line-height: 1.55;
+        color: var(--text-primary);
       }
 
-      /* Scion-style Skill Pills, Active Skill Strip & Skill Catalog */
+      /* Skill Pills, Active Skill Strip & Skill Catalog */
       .skill-row {
         display: flex;
         flex-wrap: wrap;
@@ -1944,9 +3085,9 @@
 
       .skill-row-label {
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 650;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         color: var(--text-muted);
         margin-right: 2px;
       }
@@ -1957,67 +3098,63 @@
         gap: 5px;
         font-family: var(--font-mono);
         font-size: 11px;
-        font-weight: 600;
-        padding: 2px 8px;
+        font-weight: 550;
+        padding: 2px 9px;
         border-radius: 999px;
-        border: 1px solid #d2e3fc;
-        background: #e8f0fe;
-        color: #174ea6;
+        border: 1px solid var(--accent-border);
+        background: var(--accent-soft);
+        color: var(--accent);
         cursor: pointer;
-        transition:
-          transform 0.08s ease,
-          box-shadow 0.12s ease,
-          background 0.12s ease;
-        line-height: 1.4;
+        transition: transform 0.08s ease, border-color 0.12s ease;
+        line-height: 1.45;
       }
 
       .skill-pill:hover {
         transform: translateY(-1px);
-        box-shadow: 0 2px 5px rgba(26, 115, 232, 0.18);
       }
 
       .skill-pill.cat-troubleshoot {
-        background: #e8f0fe;
-        color: #174ea6;
-        border-color: #aecbfa;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent-border);
       }
       .skill-pill.cat-fleet {
-        background: #f3e8fd;
-        color: #681da8;
-        border-color: #d7aefb;
+        background: var(--purple-bg);
+        color: var(--purple-text);
+        border-color: var(--purple-border);
       }
       .skill-pill.cat-gitops {
-        background: #e6f4ea;
-        color: #137333;
-        border-color: #a8dab5;
+        background: var(--green-bg);
+        color: var(--green-text);
+        border-color: var(--green-border);
       }
       .skill-pill.cat-scaling {
-        background: #fef7e0;
-        color: #b06000;
-        border-color: #fde293;
+        background: var(--amber-bg);
+        color: var(--amber-text);
+        border-color: var(--amber-border);
       }
       .skill-pill.cat-security {
-        background: #fce8e6;
-        color: #a50e0e;
-        border-color: #f6aea9;
+        background: var(--red-bg);
+        color: var(--red-text);
+        border-color: var(--red-border);
       }
       .skill-pill.cat-ai {
-        background: #e4f7fb;
-        color: #007b83;
-        border-color: #a1e4f2;
+        background: var(--cyan-bg);
+        color: var(--cyan-text);
+        border-color: var(--cyan-border);
       }
       .skill-pill.cat-lifecycle {
-        background: #f1f3f4;
-        color: #3c4043;
-        border-color: #dadce0;
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        border-color: var(--border-color);
       }
 
       .skill-pill-count {
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 650;
         padding: 0 5px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.78);
+        background: var(--bg-surface);
         color: inherit;
       }
 
@@ -2026,8 +3163,8 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 6px;
-        padding: 7px 20px;
-        background: #f8fafd;
+        padding: 8px 20px;
+        background: var(--bg-surface);
         border-bottom: 1px solid var(--border-color);
         flex-shrink: 0;
       }
@@ -2038,9 +3175,11 @@
 
       .skill-search-input {
         width: 100%;
-        padding: 7px 10px;
+        padding: 7px 11px;
+        background: var(--bg-page);
+        color: var(--text-primary);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
+        border-radius: 8px;
         font-size: 12.5px;
         font-family: var(--font-sans);
         margin-bottom: 8px;
@@ -2048,7 +3187,8 @@
       }
 
       .skill-search-input:focus {
-        border-color: var(--gcp-blue);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-soft);
       }
 
       .skill-filter-bar {
@@ -2060,8 +3200,8 @@
 
       .skill-filter-chip {
         font-size: 11px;
-        font-weight: 600;
-        padding: 3px 9px;
+        font-weight: 550;
+        padding: 3px 10px;
         border-radius: 999px;
         border: 1px solid var(--border-color);
         background: var(--bg-surface);
@@ -2069,25 +3209,30 @@
         cursor: pointer;
       }
 
+      .skill-filter-chip:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
       .skill-filter-chip.active {
-        background: var(--gcp-blue-light);
-        color: var(--gcp-blue);
-        border-color: #aecbfa;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent-border);
       }
 
       .skill-card {
         border: 1px solid var(--border-color);
-        border-radius: 8px;
-        padding: 10px 12px;
-        background: var(--bg-page);
+        border-radius: 10px;
+        padding: 11px 13px;
+        background: var(--bg-card);
         display: flex;
         flex-direction: column;
         gap: 6px;
       }
 
       .skill-card.active-used {
-        border-color: #aecbfa;
-        background: #f8fbff;
+        border-color: var(--accent-border);
+        background: var(--bg-card);
       }
 
       .skill-card-head {
@@ -2101,7 +3246,7 @@
       .skill-card-desc {
         font-size: 12px;
         color: var(--text-secondary);
-        line-height: 1.45;
+        line-height: 1.48;
       }
 
       .skill-card-meta {
@@ -2126,14 +3271,14 @@
         gap: 6px 12px;
         background: var(--bg-page);
         border: 1px solid var(--border-color);
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 12px 14px;
         margin: 12px 0;
         font-size: 12.5px;
       }
 
       .skill-modal-grid dt {
-        color: var(--text-secondary);
+        color: var(--text-muted);
         font-weight: 600;
       }
 
@@ -2141,24 +3286,50 @@
         margin: 0;
         color: var(--text-primary);
       }
+
       .mobile-menu-btn {
         display: none;
         align-items: center;
         justify-content: center;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border: 1px solid var(--border-color);
-        border-radius: 6px;
+        border-radius: 8px;
         background: var(--bg-surface);
         color: var(--text-primary);
-        font-size: 18px;
+        font-size: 16px;
         cursor: pointer;
         flex-shrink: 0;
       }
       .mobile-backdrop {
         display: none;
       }
-      @media (max-width: 900px) {
+
+      @media (max-width: 1180px) {
+        .topbar-seg .btn-secondary {
+          padding: 4px 8px;
+        }
+        .magpie-model-name {
+          max-width: 104px;
+        }
+        .flow-diagram {
+          grid-template-columns: minmax(120px, 155px) 28px minmax(135px, 165px) 32px minmax(200px, 1fr);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .topbar {
+          flex-wrap: wrap;
+          padding: 8px 14px;
+          gap: 8px;
+        }
+        .header-actions {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+        }
+        .flow-panel {
+          display: none;
+        }
         .active-skills-bar {
           flex-wrap: nowrap;
           overflow-x: auto;
@@ -2169,6 +3340,7 @@
           flex: 0 0 auto;
         }
       }
+
       @media (max-width: 768px) {
         .app {
           grid-template-columns: minmax(0, 1fr);
@@ -2183,7 +3355,7 @@
           visibility: hidden;
           transform: translateX(-100%);
           transition: transform 0.2s ease, visibility 0.2s ease;
-          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+          box-shadow: var(--shadow-lg);
         }
         body.rail-open .rail {
           visibility: visible;
@@ -2193,7 +3365,7 @@
           display: block;
           position: fixed;
           inset: 0;
-          background: rgba(15, 23, 42, 0.45);
+          background: var(--backdrop-bg);
           z-index: 45;
         }
         .mobile-menu-btn {
@@ -2209,6 +3381,7 @@
           align-items: center;
           gap: 10px;
           flex: 1 1 100%;
+          max-width: none;
           min-width: 0;
         }
         .header-actions {
@@ -2232,11 +3405,17 @@
         .header-actions > * {
           flex: 0 0 auto;
         }
-        .header-actions .dropdown-menu {
+        .magpie-popover {
           position: fixed;
-          top: 94px;
+          top: 96px;
+          left: 12px;
           right: 12px;
-          z-index: 60;
+          width: auto;
+        }
+        .more-menu {
+          position: fixed;
+          top: 96px;
+          right: 12px;
         }
         .insights {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2246,7 +3425,7 @@
           padding: 8px 10px;
         }
         .insights .tile-value {
-          font-size: 14px;
+          font-size: 13.5px;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
@@ -2282,7 +3461,7 @@
           padding: 0 14px;
         }
         .chat-stream {
-          padding: 10px 10px;
+          padding: 12px 12px;
           gap: 12px;
         }
         .message-row {
@@ -2300,7 +3479,9 @@
 
       /* Folded from #9050: avoid iOS Safari focus zoom and respect safe-area insets on small screens. */
       @media (max-width: 767px) {
-        input, textarea, select {
+        input,
+        textarea,
+        select {
           font-size: 16px !important;
         }
         .composer {
@@ -2315,51 +3496,31 @@
     <div class="app">
       <nav class="rail" aria-label="Channels and threads">
         <div class="workspace-head">
-          <!-- Google Kubernetes Engine product icon, from cloud.google.com/icons. -->
           <svg
             class="brand-logo"
-            viewBox="0 0 24 24"
+            viewBox="0 0 28 28"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Google Kubernetes Engine"
+            aria-label="kube-agents"
           >
-            <polygon
-              fill="#4285f4"
-              fill-rule="evenodd"
-              points="14.68 13.06 19.23 15.69 19.23 16.68 14.29 13.83 14.68 13.06"
-            />
-            <polygon
-              fill="#669df6"
-              fill-rule="evenodd"
-              points="9.98 13.65 4.77 16.66 4.45 15.86 9.53 12.92 9.98 13.65"
-            />
             <rect
-              fill="#aecbfa"
-              x="11.55"
-              y="3.29"
-              width="0.86"
-              height="5.78"
+              x="1"
+              y="1"
+              width="26"
+              height="26"
+              rx="7"
+              fill="var(--bg-surface)"
+              stroke="var(--border-strong)"
+              stroke-width="1.25"
             />
             <path
-              fill="#aecbfa"
-              fill-rule="evenodd"
-              d="M3.25,7V17L12,22l8.74-5V7L12,2Zm15.63,8.89L12,19.78,5.12,15.89V8.11L12,4.22l6.87,3.89v7.78Z"
+              d="M14 5.8L21.1 9.9V18.1L14 22.2L6.9 18.1V9.9L14 5.8Z"
+              fill="none"
+              stroke="var(--text-primary)"
+              stroke-width="1.6"
+              stroke-linejoin="round"
             />
-            <polygon
-              fill="#aecbfa"
-              fill-rule="evenodd"
-              points="11.98 11.5 15.96 9.21 11.98 6.91 8.01 9.21 11.98 11.5"
-            />
-            <polygon
-              fill="#669df6"
-              fill-rule="evenodd"
-              points="11.52 12.3 7.66 10.01 7.66 14.6 11.52 16.89 11.52 12.3"
-            />
-            <polygon
-              fill="#4285f4"
-              fill-rule="evenodd"
-              points="12.48 12.3 12.48 16.89 16.34 14.6 16.34 10.01 12.48 12.3"
-            />
+            <circle cx="14" cy="14" r="2.6" fill="var(--accent)" />
           </svg>
           <div class="workspace-text">
             <div class="workspace-name">kube-agents</div>
@@ -2496,183 +3657,399 @@
       <div class="workspace">
         <header class="topbar">
           <div class="view-head">
-            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
-            <div style="min-width: 0; flex: 1;">
-              <h1 class="view-title" id="view-title" style="margin:0;"># alerts</h1>
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+            >
+              &#9776;
+            </button>
+            <div style="min-width: 0; flex: 1">
+              <h1 class="view-title" id="view-title" style="margin: 0">
+                # alerts
+              </h1>
               <div class="view-sub" id="view-sub"></div>
             </div>
           </div>
           <div class="header-actions">
-            <div
-              class="model-select-wrap"
-              id="header-model-wrap"
-              title="Preferred LLM model recorded on PlatformAgent"
-            >
-              <span class="model-select-icon" aria-hidden="true">&#10024;</span>
-              <select
-                class="header-model-select"
-                id="header-model-select"
-                aria-label="Select Preferred LLM Model"
+            <div class="topbar-seg" role="group" aria-label="Workspace panels">
+              <button
+                type="button"
+                class="btn-secondary"
+                id="btn-flow"
+                title="Toggle live harness routing and proxy flow overview"
               >
-                <option value="" disabled selected>
-                  Loading model&hellip;
-                </option>
-              </select>
-              <span
-                class="model-select-spinner"
-                id="header-model-spinner"
-                hidden
-                title="Recording model selection on PlatformAgent&hellip;"
-              ></span>
+                Flow
+              </button>
+              <button
+                type="button"
+                class="btn-secondary"
+                id="btn-roster"
+                title="Show specialist agents and presence"
+              >
+                Agents
+              </button>
+              <button
+                type="button"
+                class="btn-secondary"
+                id="btn-skills"
+                title="Show skills used in this view and browse the Kube-Agents skill catalog"
+              >
+                Skills
+              </button>
+              <button
+                type="button"
+                class="btn-secondary"
+                id="btn-repos"
+                title="Manage connected GitOps, Infrastructure, Workloads and IAM repositories"
+              >
+                Repos
+              </button>
+              <button
+                type="button"
+                class="btn-secondary"
+                id="btn-about"
+                title="Deployment, IAM, and inference gateway details"
+              >
+                Gateway
+              </button>
             </div>
-            <div
-              class="reasoning-select-wrap"
-              id="header-reasoning-wrap"
-              title="Reasoning &amp; Thinking Level recorded on PlatformAgent"
-            >
-              <span class="reasoning-select-icon" aria-hidden="true"
-                >&#129504;</span
+
+            <div class="magpie-model-wrap" id="magpie-model-wrap">
+              <button
+                type="button"
+                class="magpie-model-trigger"
+                id="magpie-model-trigger"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                title="Inspect or test preferred LLM model and reasoning effort"
               >
-              <select
-                class="header-reasoning-select"
-                id="header-reasoning-select"
-                aria-label="Change Reasoning Level"
-              >
-                <option
-                  value="dynamic"
-                  selected
-                  title="Adaptive thinking budget"
+                <svg
+                  class="magpie-model-glyph"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
                 >
-                  dynamic
-                </option>
-                <option value="high" title="Deep thinking budget">high</option>
-                <option value="medium" title="Balanced reasoning budget">
-                  medium
-                </option>
-                <option value="low" title="Minimal reasoning budget">
-                  low
-                </option>
-                <option
-                  value="off"
-                  title="Thinking disabled (fastest turnaround)"
+                  <path
+                    d="M8 1.5l1.55 4.95L14.5 8l-4.95 1.55L8 14.5l-1.55-4.95L1.5 8l4.95-1.55L8 1.5z"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="magpie-model-name" id="magpie-model-name"
+                  >Loading&hellip;</span
                 >
-                  off
-                </option>
-              </select>
-              <span
-                class="model-select-spinner"
-                id="header-reasoning-spinner"
+                <span class="magpie-effort-chip" id="magpie-effort-label"
+                  >dynamic</span
+                >
+                <span
+                  class="model-select-spinner"
+                  id="magpie-model-spinner"
+                  hidden
+                ></span>
+                <svg
+                  class="magpie-chevron"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 4.5l3 3 3-3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <div
+                class="magpie-popover"
+                id="magpie-model-popover"
+                role="dialog"
+                aria-label="Model and reasoning picker"
                 hidden
-                title="Updating reasoning level&hellip;"
-              ></span>
+              >
+                <div class="magpie-pop-head">
+                  <div class="magpie-pop-search-wrap">
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      style="color: var(--text-muted); flex-shrink: 0"
+                      aria-hidden="true"
+                    >
+                      <circle cx="7" cy="7" r="4.8" />
+                      <path d="M10.8 10.8L14 14" stroke-linecap="round" />
+                    </svg>
+                    <input
+                      type="text"
+                      class="magpie-pop-search"
+                      id="magpie-model-search"
+                      placeholder="Filter, or type any model id&hellip;"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="magpie-effort-row">
+                    <span class="magpie-effort-title">Reasoning effort</span>
+                    <div
+                      class="magpie-effort-seg"
+                      id="magpie-effort-pills"
+                      role="group"
+                      aria-label="Reasoning effort"
+                    >
+                      <button type="button" class="magpie-effort-btn" data-effort="dynamic">dynamic</button>
+                      <button type="button" class="magpie-effort-btn" data-effort="high">high</button>
+                      <button type="button" class="magpie-effort-btn" data-effort="medium">med</button>
+                      <button type="button" class="magpie-effort-btn" data-effort="low">low</button>
+                      <button type="button" class="magpie-effort-btn" data-effort="off">off</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="magpie-pop-body">
+                  <div
+                    class="magpie-provider-rail"
+                    id="magpie-provider-rail"
+                    role="tablist"
+                    aria-label="Filter by provider"
+                  >
+                    <button type="button" class="magpie-prov-btn active" data-prov="all" title="All providers" aria-label="All providers">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.2" y="2.2" width="4.5" height="4.5" rx="1"/><rect x="9.3" y="2.2" width="4.5" height="4.5" rx="1"/><rect x="2.2" y="9.3" width="4.5" height="4.5" rx="1"/><rect x="9.3" y="9.3" width="4.5" height="4.5" rx="1"/></svg>
+                    </button>
+                    <button type="button" class="magpie-prov-btn" data-prov="vertex" title="Google Vertex AI" aria-label="Google Vertex AI">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.6l1.7 4.7L14.4 8l-4.7 1.7L8 14.4l-1.7-4.7L1.6 8l4.7-1.7L8 1.6z" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button type="button" class="magpie-prov-btn" data-prov="anthropic" title="Anthropic (Vertex)" aria-label="Anthropic">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5L13 13.5H10.7L9.7 11H6.3L5.3 13.5H3L8 2.5zM7 9.1h2L8 6.2 7 9.1z" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button type="button" class="magpie-prov-btn" data-prov="openai" title="OpenAI" aria-label="OpenAI">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2L13.2 5v6L8 14l-5.2-3V5L8 2z" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.8"/></svg>
+                    </button>
+                    <button type="button" class="magpie-prov-btn" data-prov="other" title="Other / Custom" aria-label="Other providers">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                  <div class="magpie-model-list" id="magpie-model-list"></div>
+                </div>
+                <div class="magpie-pop-foot">
+                  <span id="magpie-pop-inuse">Active via Helm</span>
+                  <button type="button" class="btn-msg-act" id="magpie-custom-model-btn">
+                    + Custom target
+                  </button>
+                </div>
+              </div>
+
+              <div class="sr-only-controls">
+                <div
+                  class="model-select-wrap"
+                  id="header-model-wrap"
+                  title="Preferred LLM model recorded on PlatformAgent"
+                >
+                  <span class="model-select-icon" aria-hidden="true"></span>
+                  <select
+                    class="header-model-select"
+                    id="header-model-select"
+                    aria-label="Select Preferred LLM Model"
+                  >
+                    <option value="" disabled selected>
+                      Loading model&hellip;
+                    </option>
+                  </select>
+                  <span
+                    class="model-select-spinner"
+                    id="header-model-spinner"
+                    hidden
+                    title="Recording model selection on PlatformAgent&hellip;"
+                  ></span>
+                </div>
+                <div
+                  class="reasoning-select-wrap"
+                  id="header-reasoning-wrap"
+                  title="Reasoning &amp; Thinking Level recorded on PlatformAgent"
+                >
+                  <span class="reasoning-select-icon" aria-hidden="true"></span>
+                  <select
+                    class="header-reasoning-select"
+                    id="header-reasoning-select"
+                    aria-label="Change Reasoning Level"
+                  >
+                    <option value="dynamic" selected title="Adaptive thinking budget">dynamic</option>
+                    <option value="high" title="Deep thinking budget">high</option>
+                    <option value="medium" title="Balanced reasoning budget">medium</option>
+                    <option value="low" title="Minimal reasoning budget">low</option>
+                    <option value="off" title="Thinking disabled (fastest turnaround)">off</option>
+                  </select>
+                  <span
+                    class="model-select-spinner"
+                    id="header-reasoning-spinner"
+                    hidden
+                    title="Updating reasoning level&hellip;"
+                  ></span>
+                </div>
+              </div>
             </div>
+
             <button
               type="button"
               class="btn-cmdk"
               id="btn-cmdk"
               title="Quick jump to channels, threads, agents, skills, or code artifacts (Cmd/Ctrl+K)"
             >
-              <span>Search / Jump</span>
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <circle cx="7" cy="7" r="4.8" />
+                <path d="M10.8 10.8L14 14" stroke-linecap="round" />
+              </svg>
               <span class="kbd-hint">&#8984;K</span>
             </button>
-            <button
-              type="button"
-              class="btn-icon-toggle"
-              id="btn-density"
-              title="Toggle comfortable or compact message density"
-            >
-              Compact
-            </button>
-            <button
-              type="button"
-              class="btn-icon-toggle"
-              id="btn-sound"
-              title="Toggle sound chime on new background replies"
-            >
-              Chime
-            </button>
-            <div class="dropdown-wrap">
-              <button
-                type="button"
-                class="btn-icon-toggle"
-                id="btn-export"
-                title="Export or copy current conversation"
-              >
-                Export &#9662;
-              </button>
-              <div class="dropdown-menu" id="export-menu" hidden>
-                <button type="button" class="dropdown-item" data-export="md">
-                  <span>Download Markdown</span
-                  ><span class="kbd-hint">.md</span>
-                </button>
-                <button type="button" class="dropdown-item" data-export="copy">
-                  <span>Copy as Markdown</span
-                  ><span class="kbd-hint">Copy</span>
-                </button>
-                <button type="button" class="dropdown-item" data-export="print">
-                  <span>Print / Save PDF</span><span class="kbd-hint">PDF</span>
-                </button>
-              </div>
-            </div>
+
             <div class="badge badge-grey" id="agent-badge" title="">
               <span class="badge-dot"></span>
               <span id="agent-status-text">Checking agent&hellip;</span>
             </div>
+
             <button
               type="button"
               class="badge"
               id="release-badge"
               hidden
-              style="
-                border: 1px solid transparent;
-                cursor: pointer;
-                font: inherit;
-              "
+              style="cursor: pointer; font: inherit"
               title="The kube-agents version this install runs; click for details"
             ></button>
+
             <button
               type="button"
-              class="btn-secondary"
-              id="btn-skills"
-              title="Show skills used in this view and browse the Kube-Agents skill catalog"
+              class="btn-icon-only"
+              id="btn-theme"
+              title="Switch light or dark theme"
+              aria-label="Toggle light or dark theme"
             >
-              &#9889; Skills
+              <svg
+                id="theme-icon-moon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.6 5.6 0 1 0 7.1 7.1z"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg
+                id="theme-icon-sun"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="2.8" />
+                <path
+                  d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"
+                  stroke-linecap="round"
+                />
+              </svg>
             </button>
-            <button
-              type="button"
-              class="btn-secondary"
-              id="btn-repos"
-              title="Manage connected GitOps, Infrastructure, Workloads and IAM repositories"
-            >
-              &#128256; Repositories
-            </button>
-            <button
-              type="button"
-              class="btn-secondary"
-              id="btn-feedback"
-              title="Request a feature or share feedback: opens a pre-filled GitHub issue on gke-labs/kube-agents"
-            >
-              &#128172; Feedback
-            </button>
-            <button
-              type="button"
-              class="btn-secondary"
-              id="btn-bugs"
-              title="Report a bug: opens a pre-filled GitHub issue on gke-labs/kube-agents"
-            >
-              &#128027; Bugs
-            </button>
-            <button
-              type="button"
-              class="btn-secondary"
-              id="btn-roster"
-              title="Show specialist agents and presence"
-            >
-              Agents
-            </button>
-            <button type="button" class="btn-secondary" id="btn-about">
-              About this agent
-            </button>
+
+            <div class="more-menu-wrap" id="more-menu-wrap">
+              <button
+                type="button"
+                class="btn-icon-only"
+                id="btn-more-menu"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                title="View options, export, and feedback"
+                aria-label="More options"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="3.5" cy="8" r="1.25" />
+                  <circle cx="8" cy="8" r="1.25" />
+                  <circle cx="12.5" cy="8" r="1.25" />
+                </svg>
+              </button>
+              <div class="more-menu" id="more-menu" role="menu" hidden>
+                <div class="more-menu-label">Preferences</div>
+                <button
+                  type="button"
+                  class="btn-icon-toggle"
+                  id="btn-density"
+                  title="Toggle comfortable or compact message density"
+                >
+                  Compact
+                </button>
+                <button
+                  type="button"
+                  class="btn-icon-toggle"
+                  id="btn-sound"
+                  title="Toggle sound chime on new background replies"
+                >
+                  Chime
+                </button>
+                <div class="more-menu-sep"></div>
+                <div class="more-menu-label">Conversation</div>
+                <div class="dropdown-wrap">
+                  <button
+                    type="button"
+                    class="btn-icon-toggle"
+                    id="btn-export"
+                    title="Export or copy current conversation"
+                  >
+                    <span>Export conversation</span>
+                    <span class="kbd-hint">&#9662;</span>
+                  </button>
+                  <div class="dropdown-menu" id="export-menu" hidden>
+                    <button type="button" class="dropdown-item" data-export="md">
+                      <span>Download Markdown</span><span class="kbd-hint">.md</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-export="copy">
+                      <span>Copy as Markdown</span><span class="kbd-hint">Copy</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-export="print">
+                      <span>Print / Save PDF</span><span class="kbd-hint">PDF</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="more-menu-sep"></div>
+                <div class="more-menu-label">Support</div>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  id="btn-feedback"
+                  title="Request a feature or share feedback: opens a pre-filled GitHub issue on gke-labs/kube-agents"
+                >
+                  <span>Send feedback</span>
+                  <span class="kbd-hint">GitHub</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  id="btn-bugs"
+                  title="Report a bug: opens a pre-filled GitHub issue on gke-labs/kube-agents"
+                >
+                  <span>Report bug</span>
+                  <span class="kbd-hint">Issue</span>
+                </button>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -2729,6 +4106,10 @@
             <div class="tile-label">Tokens</div>
             <div class="tile-value" id="ins-tokens">&hellip;</div>
             <div class="tile-sub" id="ins-tokens-split"></div>
+            <div class="tile-bar" id="ins-tokens-bar" hidden>
+              <div class="tile-bar-in" id="ins-tokens-bar-in" style="width: 50%"></div>
+              <div class="tile-bar-out" id="ins-tokens-bar-out" style="width: 50%"></div>
+            </div>
           </div>
           <div class="tile">
             <div class="tile-label">Estimated cost</div>
@@ -2739,6 +4120,119 @@
             <div class="tile-label">Cluster</div>
             <div class="tile-value" id="ins-cluster">&hellip;</div>
             <div class="tile-sub" id="ins-project"></div>
+          </div>
+        </section>
+
+        <section
+          class="flow-panel"
+          id="flow-panel"
+          aria-label="Live harness routing flow"
+          hidden
+        >
+          <div class="flow-card">
+            <div class="flow-head">
+              <div class="flow-head-left">
+                <span class="flow-kicker">Harness flow</span>
+                <span class="flow-live-dot" id="flow-live-dot"></span>
+                <span class="flow-caption" id="flow-caption"
+                  >live, read-only cluster access with credential-isolated GitOps PRs</span
+                >
+              </div>
+              <div class="flow-head-right">
+                <span class="flow-meta-stat" id="flow-meta-stat"></span>
+                <button
+                  type="button"
+                  class="btn-close"
+                  id="flow-close-btn"
+                  title="Hide flow overview"
+                  aria-label="Hide flow overview"
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+            <div class="flow-diagram">
+              <div class="flow-node">
+                <div class="flow-ingress-item">
+                  <span class="flow-route-dot green"></span>
+                  <span id="flow-ingress-title">Web Console</span>
+                </div>
+                <div class="flow-ingress-sub" id="flow-ingress-sub">
+                  Event watcher &middot; ChatOps
+                </div>
+              </div>
+
+              <svg
+                class="flow-connector"
+                viewBox="0 0 40 110"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path class="flow-path" d="M 0 55 L 40 55" />
+                <path class="flow-path-accent" d="M 0 55 L 40 55" />
+              </svg>
+
+              <div class="flow-hub" id="flow-hub">
+                <svg
+                  class="flow-hub-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3.2L19.6 7.6V16.4L12 20.8L4.4 16.4V7.6L12 3.2Z"
+                    stroke="var(--text-primary)"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="12" cy="12" r="2.6" fill="var(--accent)" />
+                </svg>
+                <div class="flow-hub-title">Platform Agent</div>
+                <div class="flow-hub-sub" id="flow-hub-version">kube-agents</div>
+                <div class="flow-hub-pill" id="flow-hub-door">Hermes API</div>
+              </div>
+
+              <svg
+                class="flow-connector"
+                viewBox="0 0 48 110"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path class="flow-path" d="M 0 55 C 24 55, 24 19, 48 19" />
+                <path class="flow-path-accent" d="M 0 55 C 24 55, 24 19, 48 19" />
+                <path class="flow-path" d="M 0 55 L 48 55" />
+                <path class="flow-path-accent" d="M 0 55 L 48 55" />
+                <path class="flow-path" d="M 0 55 C 24 55, 24 91, 48 91" />
+                <path class="flow-path-accent" d="M 0 55 C 24 55, 24 91, 48 91" />
+              </svg>
+
+              <div class="flow-routes">
+                <button type="button" class="flow-route primary" id="flow-route-model" title="Open model and effort picker">
+                  <span class="flow-route-left">
+                    <span class="flow-route-dot"></span>
+                    <span class="flow-route-name">LiteLLM</span>
+                    <span class="flow-route-detail" id="flow-model-detail">&hellip;</span>
+                  </span>
+                  <span class="flow-route-tag" id="flow-model-tag">&hellip;</span>
+                </button>
+                <button type="button" class="flow-route" id="flow-route-cluster" title="Inspect agents and scoped clusters">
+                  <span class="flow-route-left">
+                    <span class="flow-route-dot green"></span>
+                    <span class="flow-route-name">kube-proxy</span>
+                    <span class="flow-route-detail" id="flow-cluster-detail">&hellip;</span>
+                  </span>
+                  <span class="flow-route-tag" id="flow-cluster-tag">read-only</span>
+                </button>
+                <button type="button" class="flow-route" id="flow-route-gitops" title="Manage GitOps repositories">
+                  <span class="flow-route-left">
+                    <span class="flow-route-dot purple"></span>
+                    <span class="flow-route-name">credential-proxy</span>
+                    <span class="flow-route-detail" id="flow-gitops-detail">&hellip;</span>
+                  </span>
+                  <span class="flow-route-tag" id="flow-gitops-tag">PR-only</span>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -2798,7 +4292,7 @@
                   id="chip-propose-pr"
                   title="Open a pull request on a registered repository via agent"
                 >
-                  &#128256; Propose PR
+                  Propose PR
                 </button>
               </div>
               <div
@@ -2851,7 +4345,7 @@
                 data-side-tab="roster"
                 id="tab-roster"
               >
-                Agents &amp; Presence
+                Agents
               </button>
               <button
                 type="button"
@@ -2859,7 +4353,7 @@
                 data-side-tab="skills"
                 id="tab-skills"
               >
-                &#9889; Skills
+                Skills
               </button>
               <button
                 type="button"
@@ -2867,7 +4361,7 @@
                 data-side-tab="repos"
                 id="tab-repos"
               >
-                &#128256; Repositories
+                Repositories
               </button>
               <button
                 type="button"
@@ -2875,7 +4369,7 @@
                 data-side-tab="about"
                 id="tab-about"
               >
-                Deployment &amp; IAM
+                Gateway
               </button>
             </div>
 
@@ -2945,7 +4439,7 @@
                       gap: 6px;
                     "
                   >
-                    <span>&#128256;</span> Git Repositories
+                    Git Repositories
                   </h3>
                   <span
                     style="font-size: 11.5px; color: var(--text-sub)"
@@ -2954,7 +4448,7 @@
                     reconciliation</span
                   >
                 </div>
-                <div style="display: flex; gap: 6px">
+                <div style="display: flex; gap: 6px; flex-shrink: 0">
                   <button
                     type="button"
                     class="btn-msg-act"
@@ -2962,15 +4456,19 @@
                     title="Submit a Pull Request on a connected repository"
                     style="
                       font-size: 11px;
-                      padding: 3px 8px;
-                      display: flex;
+                      padding: 4px 10px;
+                      display: inline-flex;
                       align-items: center;
                       gap: 4px;
-                      background: var(--gcp-blue);
-                      color: #fff;
+                      white-space: nowrap;
+                      flex-shrink: 0;
+                      background: var(--btn-primary-bg);
+                      border-color: var(--btn-primary-bg);
+                      color: var(--btn-primary-text);
+                      font-weight: 600;
                     "
                   >
-                    <span>&#10133;</span> Submit PR
+                    + Submit PR
                   </button>
                   <button
                     type="button"
@@ -2979,13 +4477,15 @@
                     title="Configure repositories and topology"
                     style="
                       font-size: 11px;
-                      padding: 3px 8px;
-                      display: flex;
+                      padding: 4px 10px;
+                      display: inline-flex;
                       align-items: center;
                       gap: 4px;
+                      white-space: nowrap;
+                      flex-shrink: 0;
                     "
                   >
-                    <span>&#9881;</span> Configure
+                    Configure
                   </button>
                 </div>
               </div>
@@ -3009,7 +4509,7 @@
                     gap: 5px;
                   "
                 >
-                  <span>&#128269;</span> Find &amp; Connect Repositories
+                  Find &amp; Connect Repositories
                 </div>
                 <div style="display: flex; gap: 6px">
                   <input
@@ -3022,7 +4522,7 @@
                   <select
                     id="quick-repo-role"
                     class="header-reasoning-select"
-                    style="font-size: 11.5px; padding: 4px 6px"
+                    style="font-size: 11.5px; padding: 4px 8px; background: var(--bg-page); border: 1px solid var(--border-color); border-radius: 7px"
                   >
                     <option value="gitops">gitops (PR target)</option>
                     <option value="managed">managed</option>
@@ -3194,7 +4694,7 @@
                     gap: 4px;
                   "
                 >
-                  <span>&#9881;</span> Configure
+                  Configure
                 </button>
               </div>
               <div class="roster-list" id="about-repos"></div>
@@ -3243,7 +4743,7 @@
       <div class="palette-box">
         <div class="palette-input-wrap">
           <span style="color: var(--text-muted); font-size: 14px"
-            >&#128269;</span
+            >&#x2315;</span
           >
           <input
             type="text"
@@ -3305,7 +4805,7 @@
       <div class="artifact-modal-box" style="width: min(680px, 100%)">
         <div class="artifact-modal-head">
           <div class="artifact-modal-title" id="skill-modal-title">
-            &#9889; Skill Inspector
+            Skill Inspector
           </div>
           <div style="display: flex; gap: 8px; align-items: center">
             <button type="button" class="btn-secondary" id="skill-use-btn">
@@ -3337,7 +4837,7 @@
       <div class="artifact-modal-box" style="width: min(680px, 100%)">
         <div class="artifact-modal-head">
           <div class="artifact-modal-title" id="upgrade-modal-title">
-            &#11014; Upgrade kube-agents
+            Upgrade kube-agents
           </div>
           <button
             type="button"
@@ -3363,7 +4863,7 @@
       <div class="artifact-modal-box" style="width: min(640px, 100%)">
         <div class="artifact-modal-head">
           <div class="artifact-modal-title" id="feedback-modal-title">
-            &#128172; Send feedback to gke-labs/kube-agents
+            Send feedback to gke-labs/kube-agents
           </div>
           <button
             type="button"
@@ -3381,28 +4881,28 @@
               class="skill-filter-chip active"
               data-feedback-kind="bug"
             >
-              &#128027; Bug report
+              Bug report
             </button>
             <button
               type="button"
               class="skill-filter-chip"
               data-feedback-kind="feature"
             >
-              &#10024; Feature request
+              Feature request
             </button>
             <button
               type="button"
               class="skill-filter-chip"
               data-feedback-kind="question"
             >
-              &#10067; Question
+              Question
             </button>
             <button
               type="button"
               class="skill-filter-chip"
               data-feedback-kind="usage"
             >
-              &#128202; Usage report
+              Usage report
             </button>
           </div>
           <label
@@ -3421,7 +4921,7 @@
               data-assist-scope="title"
               title="Fix spelling, grammar and clarity of the title"
             >
-              &#10024; Polish title
+              Polish title
             </button></label
           >
           <input
@@ -3448,7 +4948,7 @@
               data-assist-scope="body"
               title="Fix spelling, grammar and clarity of the details"
             >
-              &#10024; Polish details
+              Polish details
             </button></label
           >
           <textarea
@@ -3473,7 +4973,7 @@
               data-assist-scope="all"
               title="Fix spelling, grammar and clarity across the title and details together"
             >
-              &#10024; Polish everything with
+              Polish everything with
               <span class="assist-model-name">the model</span>
             </button>
             <button
@@ -3593,7 +5093,7 @@
       <div class="artifact-modal-box" style="width: min(720px, 100%)">
         <div class="artifact-modal-head">
           <div class="artifact-modal-title" id="repos-modal-title">
-            &#128736; Configure GitOps &amp; IAM Repositories
+            Configure GitOps &amp; IAM Repositories
           </div>
           <button
             type="button"
@@ -3624,7 +5124,7 @@
               id="chip-topo-split"
               data-topo="split"
             >
-              &#128256; Split Repos (Infra + Workloads + IAM)
+              Split Repos (Infra + Workloads + IAM)
             </button>
             <button
               type="button"
@@ -3632,7 +5132,7 @@
               id="chip-topo-monorepo"
               data-topo="monorepo"
             >
-              &#127760; Unified Monorepo
+              Unified Monorepo
             </button>
             <button
               type="button"
@@ -3640,7 +5140,7 @@
               id="chip-topo-custom"
               data-topo="custom"
             >
-              &#9881; Custom Repositories
+              Custom Repositories
             </button>
           </div>
 
@@ -3649,7 +5149,7 @@
             <!-- 1. IAM & Security Repo -->
             <div
               class="skill-card"
-              style="margin-bottom: 10px; border-left: 3px solid #a142f4"
+              style="margin-bottom: 10px; border-left: 3px solid var(--purple-text)"
             >
               <div
                 style="
@@ -3671,7 +5171,7 @@
                   "
                 >
                   <input type="checkbox" id="repo-split-iam-enable" checked />
-                  <span>&#128737; IAM &amp; Security Repository</span>
+                  <span>IAM &amp; Security Repository</span>
                 </label>
                 <span
                   class="handoff-pill"
@@ -3741,7 +5241,7 @@
             <!-- 2. Infrastructure Repo -->
             <div
               class="skill-card"
-              style="margin-bottom: 10px; border-left: 3px solid #f29900"
+              style="margin-bottom: 10px; border-left: 3px solid var(--amber-text)"
             >
               <div
                 style="
@@ -3763,7 +5263,7 @@
                   "
                 >
                   <input type="checkbox" id="repo-split-infra-enable" checked />
-                  <span>&#127959; Infrastructure Repository</span>
+                  <span>Infrastructure Repository</span>
                 </label>
                 <span
                   class="handoff-pill"
@@ -3832,7 +5332,7 @@
             <!-- 3. Workloads / Apps Repo -->
             <div
               class="skill-card"
-              style="margin-bottom: 10px; border-left: 3px solid #1a73e8"
+              style="margin-bottom: 10px; border-left: 3px solid var(--accent)"
             >
               <div
                 style="
@@ -3858,7 +5358,7 @@
                     id="repo-split-workloads-enable"
                     checked
                   />
-                  <span>&#128230; Workloads &amp; Apps Repository</span>
+                  <span>Workloads &amp; Apps Repository</span>
                 </label>
                 <span
                   class="handoff-pill"
@@ -3929,7 +5429,7 @@
           <div id="repos-panel-monorepo" hidden>
             <div
               class="skill-card"
-              style="margin-bottom: 10px; border-left: 3px solid #137333"
+              style="margin-bottom: 10px; border-left: 3px solid var(--green-text)"
             >
               <div
                 style="
@@ -3941,7 +5441,7 @@
               >
                 <span
                   style="font-weight: 600; font-size: 13px; color: var(--text)"
-                  >&#127760; Unified Fleet Monorepo</span
+                  >Unified Fleet Monorepo</span
                 >
                 <span
                   class="handoff-pill"
@@ -4122,7 +5622,7 @@
                 user-select: none;
               "
             >
-              &#128196; View Declarative Helm Values YAML (for GitOps &amp;
+              View Declarative Helm Values YAML (for GitOps &amp;
               CI/CD)
             </summary>
             <div style="margin-top: 6px">
@@ -4190,7 +5690,7 @@
               id="repos-export-btn"
               title="Copy Helm Values YAML"
             >
-              &#128203; Copy Helm Values
+              Copy Helm Values
             </button>
             <div style="display: flex; gap: 8px">
               <button type="button" class="btn-secondary" id="repos-cancel-btn">
@@ -4217,7 +5717,7 @@
       <div class="artifact-modal-box" style="width: min(580px, 100%)">
         <div class="artifact-modal-head">
           <div class="artifact-modal-title" id="submit-pr-title">
-            &#128256; Submit Pull Request via Agent
+            Submit Pull Request via Agent
           </div>
           <button
             type="button"
@@ -4343,7 +5843,7 @@
               Cancel
             </button>
             <button type="button" class="btn-send" id="submit-pr-send-btn">
-              &#128640; Ask Agent to Open PR
+              Ask Agent to Open PR
             </button>
           </div>
         </div>
@@ -4922,7 +6422,7 @@
           if (!pill || !/working in the background/.test(pill.innerText))
             return;
           pill.style.cssText =
-            "background:#e6f4ea;color:#137333;border-color:#a8dab5;";
+            "background:var(--green-bg);color:var(--green-text);border-color:var(--green-border);";
           pill.innerHTML = pill.innerHTML
             .replace(/<span class="thread-dot busy"[^>]*><\/span>/, "")
             .replace("working in the background", "finished");
@@ -5693,7 +7193,7 @@
           const artId = registerArtifact(subject, text, false, "markdown");
           return `<div class="msg-card msg-card-alert">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span class="handoff-pill" style="background:#fce8e6;color:#c5221f;border-color:#f6aea9;">@event-watcher <span class="handoff-arrow">&rarr;</span> @platform</span>
+            <span class="handoff-pill" style="background:var(--red-bg);color:var(--red-text);border-color:var(--red-border);">@event-watcher <span class="handoff-arrow">&rarr;</span> @platform</span>
             <button type="button" class="btn-msg-act" data-open-art="${artId}" title="Open full event prompt in modal">&#10530; Expand</button>
           </div>
           <div class="msg-card-title">${escapeHtml(subject)}</div>
@@ -5706,7 +7206,7 @@
           const artId = registerArtifact(subject, text, false, "markdown");
           return `<div class="msg-card msg-card-cron">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span class="handoff-pill" style="background:#f3e8fd;color:#7627bb;border-color:#d7aefb;">@scheduler <span class="handoff-arrow">&rarr;</span> @platform</span>
+            <span class="handoff-pill" style="background:var(--purple-bg);color:var(--purple-text);border-color:var(--purple-border);">@scheduler <span class="handoff-arrow">&rarr;</span> @platform</span>
             <button type="button" class="btn-msg-act" data-open-art="${artId}" title="Open scheduled prompt in modal">&#10530; Expand</button>
           </div>
           <div class="msg-card-title">${escapeHtml(subject)}</div>
@@ -7102,6 +8602,7 @@
           if (!resp.ok) return;
           const data = await resp.json();
           lastScope = data;
+            if (typeof renderFlowPanel === "function") renderFlowPanel();
           renderScopeSection();
           if (view === "alerts" && channelPosts.alerts.length === 0) {
             renderFeed(false);
@@ -8048,6 +9549,14 @@
         if (pane.mode === "roster") renderRoster();
         if (pane.mode === "repos") renderSideRepos();
         updateTopbar();
+        if (model.name && $("magpie-model-name") && (!lastModels || $("magpie-model-name").textContent === "Loading…")) {
+          $("magpie-model-name").textContent = model.name;
+          if (model.reasoning_level && $("magpie-effort-label")) {
+            $("magpie-effort-label").textContent = model.reasoning_level;
+          }
+        }
+        if (typeof updateTokenBar === "function") updateTokenBar(u);
+        if (typeof renderFlowPanel === "function") renderFlowPanel();
       }
 
       async function fetchInsights() {
@@ -8131,8 +9640,10 @@
           const resp = await fetch("/api/status");
           const data = await readBody(resp);
           if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+          lastStatusData = data;
           setConsoleDoor(data.door);
           showSignOut(data.sign_out_url);
+          if (typeof renderFlowPanel === "function") renderFlowPanel();
           badge.title = data.agent ? data.agent.detail : "";
           if (data.agent && data.agent.healthy) {
             badge.className = "badge badge-green";
@@ -8684,7 +10195,7 @@
             running
               .map(
                 (c) => `
-          <span class="handoff-pill" style="background:#fef7e0;color:#b06000;border-color:#fde293;" title="${escapeHtml(c.title || c.taskId)}">
+          <span class="handoff-pill" style="background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border);" title="${escapeHtml(c.title || c.taskId)}">
             <span class="thread-dot busy" style="display:inline-block;margin-right:4px;"></span>${escapeHtml(c.assignee ? "@" + c.assignee.replace(/^@/, "") : "@platform")} working on <code>${escapeHtml(c.taskId)}</code>
           </span>`,
               )
@@ -8722,7 +10233,7 @@
         $("btn-skills").classList.toggle("active", pane.mode === "skills");
         const n = skillUsage.size;
         $("btn-skills").innerText =
-          n > 0 ? `\u26a1 Skills (${n})` : "\u26a1 Skills";
+          n > 0 ? `Skills (${n})` : "Skills";
       }
 
       // Records a delegation step (kanban_create) as background work on the
@@ -8810,10 +10321,10 @@
           const state = card ? card.state : "running";
           const colour =
             state === "done"
-              ? "background:#e6f4ea;color:#137333;border-color:#a8dab5;"
+              ? "background:var(--green-bg);color:var(--green-text);border-color:var(--green-border);"
               : state === "blocked"
-                ? "background:#fce8e6;color:#a50e0e;border-color:#f6aea9;"
-                : "background:#fef7e0;color:#b06000;border-color:#fde293;";
+                ? "background:var(--red-bg);color:var(--red-text);border-color:var(--red-border);"
+                : "background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border);";
           const label =
             state === "done"
               ? "finished"
@@ -8988,10 +10499,10 @@
         const r = (role || "gitops").toLowerCase();
         const style =
           r === "gitops"
-            ? "background:#e6f4ea;color:#137333;border-color:#a8dab5;"
+            ? "background:var(--green-bg);color:var(--green-text);border-color:var(--green-border);"
             : r === "managed"
-              ? "background:#e8f0fe;color:#174ea6;border-color:#aecbfa;"
-              : "background:#f1f3f4;color:#3c4043;border-color:#dadce0;";
+              ? "background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);"
+              : "background:var(--bg-subtle);color:var(--text-secondary);border-color:var(--border-color);";
         const title =
           r === "gitops"
             ? "The one repository the agent opens remediation pull requests on"
@@ -9005,15 +10516,15 @@
         const c = (cat || "").toLowerCase();
         switch (c) {
           case "iam":
-            return `<span class="handoff-pill" style="background:#f3e8fd;color:#7627bb;border-color:#d7aefb;" title="IAM &amp; Security policies, Workload Identity mappings, ServiceAccounts, RBAC">&#128737; IAM</span>`;
+            return `<span class="handoff-pill" style="background:var(--purple-bg);color:var(--purple-text);border-color:var(--purple-border);" title="IAM &amp; Security policies, Workload Identity mappings, ServiceAccounts, RBAC">&#128737; IAM</span>`;
           case "infra":
-            return `<span class="handoff-pill" style="background:#fef7e0;color:#b06000;border-color:#fdd663;" title="Cluster configurations, nodepools, VPC networking, Config Connector">&#127959; Infra</span>`;
+            return `<span class="handoff-pill" style="background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border);" title="Cluster configurations, nodepools, VPC networking, Config Connector">&#127959; Infra</span>`;
           case "workloads":
-            return `<span class="handoff-pill" style="background:#e8f0fe;color:#1a73e8;border-color:#aecbfa;" title="Application deployments, microservices, Helm charts">&#128230; Workloads</span>`;
+            return `<span class="handoff-pill" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);" title="Application deployments, microservices, Helm charts">&#128230; Workloads</span>`;
           case "monorepo":
-            return `<span class="handoff-pill" style="background:#e6f4ea;color:#137333;border-color:#a8dab5;" title="Unified Fleet Monorepo">&#127760; Monorepo</span>`;
+            return `<span class="handoff-pill" style="background:var(--green-bg);color:var(--green-text);border-color:var(--green-border);" title="Unified Fleet Monorepo">&#127760; Monorepo</span>`;
           case "context":
-            return `<span class="handoff-pill" style="background:#f1f3f4;color:#3c4043;border-color:#dadce0;" title="Read-only context material">&#128196; Context</span>`;
+            return `<span class="handoff-pill" style="background:var(--bg-subtle);color:var(--text-secondary);border-color:var(--border-color);" title="Read-only context material">&#128196; Context</span>`;
           default:
             return "";
         }
@@ -9064,7 +10575,7 @@
             Configure an IAM repo, Infrastructure repo, Workloads repo, or a Unified Monorepo so the agent can open remediation PRs and audit IAM policies.
           </div>
           <button type="button" class="btn-msg-act" id="btn-empty-configure-repos" style="font-size:11.5px;padding:4px 10px;margin:0 auto;display:inline-flex;align-items:center;gap:4px;">
-            <span>&#9881;</span> Configure Repositories
+            Configure Repositories
           </button>
         </div>`;
           const emptyBtn = $("btn-empty-configure-repos");
@@ -9185,6 +10696,7 @@
       // panel itself, or one action would ask for the panel's page twice.
       function adoptSavedRepos(data) {
         lastRepos = data;
+            if (typeof renderFlowPanel === "function") renderFlowPanel();
         if (!lastInsights) {
           if (pane.mode === "repos") renderSideRepos();
           return;
@@ -9292,18 +10804,18 @@
             </div>
             <div style="display:flex;align-items:center;gap:4px;">
               ${repoRoleBadge(r.role)}
-              ${r.base_branch ? `<span class="handoff-pill" style="background:#f8f9fa;color:#5f6368;border-color:#dadce0;font-family:var(--font-mono);font-size:10.5px;" title="Target base branch">&#127871; ${escapeHtml(r.base_branch)}</span>` : ""}
+              ${r.base_branch ? `<span class="handoff-pill" style="background:var(--bg-subtle);color:var(--text-secondary);border-color:var(--border-color);font-family:var(--font-mono);font-size:10.5px;" title="Target base branch">&#127871; ${escapeHtml(r.base_branch)}</span>` : ""}
             </div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border-color);padding-top:8px;margin-top:6px;">
             <span style="font-size:11px;color:var(--text-sub);">
               ${isGitOps ? "Primary remediation &amp; upgrade target" : r.role === "managed" ? "Read-write workload / policy target" : r.role === "project" ? "Project records, read by the project planner alone" : "Reference context"}
             </span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn-msg-act btn-side-repo-pr" data-repo="${escapeHtml(r.repository)}" data-branch="${escapeHtml(r.base_branch || "main")}" title="Open PR on this repository" style="font-size:11px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px;background:var(--gcp-blue);color:#fff;">
-                <span>&#128640;</span> Submit PR
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn-msg-act btn-side-repo-pr" data-repo="${escapeHtml(r.repository)}" data-branch="${escapeHtml(r.base_branch || "main")}" title="Open PR on this repository" style="font-size:11px;padding:3px 9px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--btn-primary-bg);border-color:var(--btn-primary-bg);color:var(--btn-primary-text);font-weight:600;">
+                Submit PR
               </button>
-              <button type="button" class="btn-msg-act btn-side-repo-disconnect" data-repo="${escapeHtml(r.repository)}" title="Disconnect repository" style="font-size:11px;padding:2px 6px;color:#d93025;">
+              <button type="button" class="btn-msg-act btn-side-repo-disconnect" data-repo="${escapeHtml(r.repository)}" title="Disconnect repository" style="font-size:11px;padding:3px 8px;white-space:nowrap;color:var(--red-text);border-color:var(--red-border);">
                 Disconnect
               </button>
             </div>
@@ -10367,6 +11879,8 @@
           }
         }
         renderPreferredModelNote(data);
+        if (typeof renderMagpieModelPicker === "function") renderMagpieModelPicker(data);
+        if (typeof renderFlowPanel === "function") renderFlowPanel();
       }
 
       // The note under the header: what a pick in the model selector did,
@@ -10445,6 +11959,7 @@
         const spinner = $("header-reasoning-spinner");
 
         if (spinner) spinner.hidden = false;
+        if ($("magpie-model-spinner")) $("magpie-model-spinner").hidden = false;
         if (select) select.disabled = true;
 
         const payload = {
@@ -10478,6 +11993,7 @@
             select.value = lastModels.reasoning_level || "dynamic";
         } finally {
           if (spinner) spinner.hidden = true;
+          if ($("magpie-model-spinner")) $("magpie-model-spinner").hidden = true;
           if (select) select.disabled = false;
         }
       }
@@ -10498,6 +12014,7 @@
         }
 
         if (spinner) spinner.hidden = false;
+        if ($("magpie-model-spinner")) $("magpie-model-spinner").hidden = false;
         if (select) select.disabled = true;
 
         const opt = ((lastModels && lastModels.models) || []).find(
@@ -10545,6 +12062,7 @@
           if (lastModels && select) select.value = lastModels.active_model;
         } finally {
           if (spinner) spinner.hidden = true;
+          if ($("magpie-model-spinner")) $("magpie-model-spinner").hidden = true;
           if (select) select.disabled = false;
         }
       }
@@ -10588,8 +12106,9 @@
         if (r && r.status === "behind") {
           return {
             text: `${r.latest} available`,
-            color: "#b06000",
-            bg: "#fef7e0",
+            color: "var(--amber-text)",
+            bg: "var(--amber-bg)",
+            border: "var(--amber-border)",
           };
         }
         const isPatched = !!(
@@ -10600,36 +12119,46 @@
           const n = (r.applied_prs && r.applied_prs.length) || 0;
           return {
             text: `${n} PR${n === 1 ? "" : "s"} applied`,
-            color: "#7627bb",
-            bg: "#f3e8fd",
+            color: "var(--purple-text)",
+            bg: "var(--purple-bg)",
+            border: "var(--purple-border)",
           };
         }
         switch (r && r.status) {
           case "latest":
-            return { text: "up to date", color: "#188038", bg: "#e6f4ea" };
+            return {
+              text: "up to date",
+              color: "var(--green-text)",
+              bg: "var(--green-bg)",
+              border: "var(--green-border)",
+            };
           case "behind":
             return {
               text: `${r.latest} available`,
-              color: "#b06000",
-              bg: "#fef7e0",
+              color: "var(--amber-text)",
+              bg: "var(--amber-bg)",
+              border: "var(--amber-border)",
             };
           case "ahead":
             return {
               text: `newer than latest release ${r.latest}`,
-              color: "#1967d2",
-              bg: "#e8f0fe",
+              color: "var(--accent)",
+              bg: "var(--accent-soft)",
+              border: "var(--accent-border)",
             };
           case "disabled":
             return {
               text: "release check off",
-              color: "#5f6368",
-              bg: "#f1f3f4",
+              color: "var(--text-secondary)",
+              bg: "var(--bg-subtle)",
+              border: "var(--border-color)",
             };
           default:
             return {
               text: "release check unavailable",
-              color: "#5f6368",
-              bg: "#f1f3f4",
+              color: "var(--text-secondary)",
+              bg: "var(--bg-subtle)",
+              border: "var(--border-color)",
             };
         }
       }
@@ -10649,10 +12178,10 @@
           ? `${escapeHtml(r.running)}+`
           : escapeHtml(r.running);
         const lab = releaseStatusLabel(r);
-        const pill = `<span class="handoff-pill" style="background:${lab.bg};color:${lab.color};border:1px solid ${isPatched && r.status !== "behind" ? "#d8b4fe" : lab.color + "33"};" title="${escapeHtml(r.detail || "")}">${escapeHtml(lab.text)}</span>`;
+        const pill = `<span class="handoff-pill" style="background:${lab.bg};color:${lab.color};border:1px solid ${lab.border || "var(--border-color)"};" title="${escapeHtml(r.detail || "")}">${escapeHtml(lab.text)}</span>`;
         const patchExtraPill =
           isPatched && r.status === "behind"
-            ? ` <span class="handoff-pill" style="background:#f3e8fd;color:#7627bb;border:1px solid #d8b4fe;" title="${prCount} PR${prCount === 1 ? "" : "s"} applied">${prCount} PR${prCount === 1 ? "" : "s"} applied</span>`
+            ? ` <span class="handoff-pill" style="background:var(--purple-bg);color:var(--purple-text);border:1px solid var(--purple-border);" title="${prCount} PR${prCount === 1 ? "" : "s"} applied">${prCount} PR${prCount === 1 ? "" : "s"} applied</span>`
             : "";
         const latest = r.latest_url
           ? ` · <a href="${escapeHtml(r.latest_url)}" target="_blank" rel="noopener" title="Release notes on GitHub">release notes ${escapeHtml(r.latest)} &nearr;</a>`
@@ -10687,8 +12216,7 @@
         el.hidden = false;
         el.style.background = lab.bg;
         el.style.color = lab.color;
-        el.style.borderColor =
-          isPatched && r.status !== "behind" ? "#d8b4fe" : lab.color + "55";
+        el.style.borderColor = lab.border || "var(--border-color)";
         const runningDisp = isPatched
           ? `${escapeHtml(r.running)}+`
           : escapeHtml(r.running);
@@ -10702,12 +12230,13 @@
           : "";
         const statusNote =
           r.status === "behind"
-            ? ` &middot; ${escapeHtml(r.latest)} available &#11014;`
+            ? ` &rarr; ${escapeHtml(r.latest)}`
             : !isPatched && r.status === "ahead"
-              ? " &middot; pre-release"
+              ? " &middot; pre"
               : "";
 
-        el.innerHTML = `kube-agents ${runningDisp}${patchPill}${statusNote}`;
+        el.innerHTML = `v${runningDisp}${patchPill}${statusNote}`;
+        if (typeof renderFlowPanel === "function") renderFlowPanel();
       }
 
       // ---- Upgrade: the paths an install can take to the latest release ----
@@ -10855,8 +12384,8 @@
         const modalTitle = $("upgrade-modal-title");
         if (modalTitle) {
           modalTitle.innerHTML = isPatched
-            ? `&#11014; Upgrade &amp; Patches &middot; <span style="color:#7627bb;font-weight:700;">kube-agents ${runningDisp}</span>`
-            : `&#11014; Upgrade kube-agents`;
+            ? `&#11014; Upgrade &amp; Patches &middot; <span style="color:var(--purple-text);font-weight:700;">kube-agents ${runningDisp}</span>`
+            : `Upgrade kube-agents`;
         }
 
         const prRows =
@@ -10865,16 +12394,16 @@
             : appliedPRs
                 .map(
                   (p) => `
-          <div style="background:var(--bg-card,#fff);border:1px solid #d8b4fe;border-radius:6px;padding:8px 10px;margin-bottom:6px;">
+          <div style="background:var(--bg-card);border:1px solid var(--purple-border);border-radius:8px;padding:8px 10px;margin-bottom:6px;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
               <div style="display:flex;align-items:center;gap:6px;">
                 <a href="${escapeHtml(safeHttpUrl(p.url, "https://github.com/gke-labs/kube-agents/pull/" + p.pr))}" target="_blank" rel="noopener" style="font-weight:600;color:#7627bb;text-decoration:none;">PR #${escapeHtml(String(p.pr))} &nearr;</a>
-                ${p.issue ? `&middot; <a href="${escapeHtml(safeHttpUrl(p.issue_url, "https://github.com/gke-labs/kube-agents/issues/" + p.issue))}" target="_blank" rel="noopener" style="color:#5f6368;font-size:12px;text-decoration:none;">Issue #${escapeHtml(String(p.issue))} &nearr;</a>` : ""}
-                ${p.component ? `<span class="step-detail" style="background:#f1f3f4;padding:1px 6px;border-radius:10px;font-size:11px;">${escapeHtml(p.component)}</span>` : ""}
+                ${p.issue ? `&middot; <a href="${escapeHtml(safeHttpUrl(p.issue_url, "https://github.com/gke-labs/kube-agents/issues/" + p.issue))}" target="_blank" rel="noopener" style="color:var(--text-secondary);font-size:12px;text-decoration:none;">Issue #${escapeHtml(String(p.issue))} &nearr;</a>` : ""}
+                ${p.component ? `<span class="step-detail" style="background:var(--bg-subtle);padding:1px 6px;border-radius:10px;font-size:11px;">${escapeHtml(p.component)}</span>` : ""}
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="step-detail" style="font-size:11px;">${escapeHtml(p.applied_at ? p.applied_at.slice(0, 10) : "")}</span>
-                <button type="button" class="btn-code-act" data-remove-pr="${escapeHtml(String(p.pr))}" style="color:#d93025;padding:1px 6px;font-size:11px;" title="Remove this patch record">&times; Remove</button>
+                <button type="button" class="btn-code-act" data-remove-pr="${escapeHtml(String(p.pr))}" style="color:var(--red-text);padding:1px 6px;font-size:11px;" title="Remove this patch record">&times; Remove</button>
               </div>
             </div>
             <div style="font-size:12px;color:var(--text-color);margin-top:3px;line-height:1.35;">${escapeHtml(p.title)}</div>
@@ -10883,13 +12412,13 @@
                 )
                 .join("");
 
-        const patchesCard = `<div class="skill-card active-used" style="margin-bottom:10px;border-color:#d8b4fe;background:#fbf8ff;">
+        const patchesCard = `<div class="skill-card active-used" style="margin-bottom:10px;border-color:var(--purple-border);background:var(--purple-bg);">
           <div class="skill-card-head" style="display:flex;align-items:center;justify-content:space-between;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:15px;">&#129513;</span>
-              <b>Applied PRs &amp; Patches (<span style="color:#7627bb;font-weight:700;">${runningDisp}</span>)</b>
+              <b>Applied PRs &amp; Patches (<span style="color:var(--purple-text);font-weight:700;">${runningDisp}</span>)</b>
             </div>
-            <span class="handoff-pill" style="background:#f3e8fd;color:#7627bb;border:1px solid #d8b4fe;font-weight:600;">
+            <span class="handoff-pill" style="background:var(--purple-bg);color:var(--purple-text);border:1px solid var(--purple-border);font-weight:600;">
               ${prsCount} PR${prsCount === 1 ? "" : "s"} Active
             </span>
           </div>
@@ -10899,11 +12428,11 @@
           <div style="margin-top:8px;">
             ${prRows}
           </div>
-          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #e0d4f7;">
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--purple-border);">
             <button type="button" class="btn-msg-act" id="btn-toggle-add-pr" style="font-size:11.5px;padding:3px 8px;display:flex;align-items:center;gap:4px;">
               <span>+ Record Applied PR / Patch</span>
             </button>
-            <div id="add-pr-panel" hidden style="margin-top:8px;background:var(--bg-page);border:1px solid #dadce0;border-radius:6px;padding:10px;">
+            <div id="add-pr-panel" hidden style="margin-top:8px;background:var(--bg-page);border:1px solid var(--border-color);border-radius:8px;padding:10px;">
               <div style="display:grid;grid-template-columns:100px 100px 1fr;gap:8px;margin-bottom:8px;">
                 <div>
                   <label class="about-caption" style="display:block;margin-bottom:2px;">PR #</label>
@@ -11521,7 +13050,7 @@
           "email",
         );
         row.querySelector(".message-bubble").innerHTML =
-          `<div class="msg-card" style="border-left:3px solid #1a73e8;">
+          `<div class="msg-card" style="border-left:3px solid var(--accent);">
         <div class="msg-card-title">&#9993; Feedback email draft &middot; ${escapeHtml(kindKey)}</div>
         <p style="margin:4px 0 8px;font-size:12.5px;">Copy this into an email to <code>${escapeHtml(FEEDBACK_EMAIL)}</code>. Fill in the headings; the statistics and environment lines are already filled in and name nothing from your cluster.</p>
         <div class="code-wrap"><div class="code-bar"><span>email</span><div class="code-bar-actions">
@@ -11579,7 +13108,7 @@
               "&#10024; Request a feature on gke-labs/kube-agents";
           } else {
             $("feedback-modal-title").innerHTML =
-              "&#128172; Send feedback to gke-labs/kube-agents";
+              "Send feedback to gke-labs/kube-agents";
           }
         }
         $("feedback-body-hint").innerText = kind.hint;
@@ -12958,9 +14487,11 @@
       });
       const tileModel = $("tile-model");
       if (tileModel) {
-        tileModel.addEventListener("click", () =>
-          $("header-model-select").focus(),
-        );
+        tileModel.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (typeof toggleMagpiePicker === "function") toggleMagpiePicker(true);
+          else $("header-model-select").focus();
+        });
       }
       $("release-badge").addEventListener("click", () => {
         fetchRelease().then(renderUpgradeModal);
@@ -13136,6 +14667,14 @@
             closeSubmitPRModal();
             return;
           }
+          if ($("magpie-model-popover") && !$("magpie-model-popover").hidden) {
+            closeMagpiePicker();
+            return;
+          }
+          if ($("more-menu") && !$("more-menu").hidden) {
+            closeMoreMenu();
+            return;
+          }
           if (!$("export-menu").hidden) {
             $("export-menu").hidden = true;
             return;
@@ -13169,6 +14708,434 @@
         }
         if (e.key === DISMISSED_KEY) loadDismissed(e.newValue);
       });
+
+      // ---- Magpie-inspired Theme, Model Popover, Overflow Menu & Harness Flow ----
+      const THEME_KEY = "kube-agents-web-console-theme";
+      const FLOW_KEY = "kube-agents-web-console-flow";
+      let lastStatusData = null;
+      let magpieProviderFilter = "all";
+
+      function resolveThemePreference() {
+        const stored = localStorage.getItem(THEME_KEY);
+        if (stored === "dark" || stored === "light") return stored;
+        if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          return "dark";
+        }
+        return "light";
+      }
+
+      function applyTheme(theme) {
+        const next = theme === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        const btn = $("btn-theme");
+        if (btn) {
+          btn.title =
+            next === "dark"
+              ? "Switch to light theme"
+              : "Switch to dark theme";
+        }
+      }
+
+      function toggleTheme() {
+        const current =
+          document.documentElement.dataset.theme || resolveThemePreference();
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      }
+
+      function updateTokenBar(u) {
+        const bar = $("ins-tokens-bar");
+        const barIn = $("ins-tokens-bar-in");
+        const barOut = $("ins-tokens-bar-out");
+        if (!bar || !barIn || !barOut) return;
+        const inp = Number((u && u.input_tokens) || 0);
+        const out = Number((u && u.output_tokens) || 0);
+        const total = inp + out;
+        if (!total) {
+          bar.hidden = true;
+          return;
+        }
+        const inPct = Math.max(4, Math.min(96, Math.round((inp / total) * 100)));
+        barIn.style.width = `${inPct}%`;
+        barOut.style.width = `${100 - inPct}%`;
+        bar.hidden = false;
+      }
+
+      function modelProviderKey(m) {
+        if (!m) return "other";
+        if (m.provider === "vertex_ai") {
+          return (m.id || "").startsWith("claude") ? "anthropic" : "vertex";
+        }
+        if (m.provider === "openai") return "openai";
+        return "other";
+      }
+
+      function renderMagpieModelPicker(data) {
+        const d = data || lastModels;
+        const nameEl = $("magpie-model-name");
+        const effortEl = $("magpie-effort-label");
+        const inUseEl = $("magpie-pop-inuse");
+        const listEl = $("magpie-model-list");
+        const effortBar = $("magpie-effort-pills");
+        if (!d) return;
+
+        const activeModel = d.active_model || d.model_in_use || "Not reported";
+        const activeTarget = d.active_target || "";
+        const activeEffort = d.reasoning_level || "dynamic";
+        if (nameEl) nameEl.textContent = activeModel;
+        if (effortEl) effortEl.textContent = activeEffort;
+        if (inUseEl) {
+          inUseEl.textContent = d.model_in_use
+            ? `Running: ${d.model_in_use}`
+            : "Active via Helm";
+        }
+
+        const activeOpt = (d.models || []).find(
+          (m) => m.id === activeModel || m.model_target === activeTarget,
+        );
+        const supportsReasoning = activeOpt
+          ? activeOpt.supports_reasoning !== false
+          : true;
+
+        if (effortBar) {
+          effortBar.querySelectorAll("[data-effort]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.effort === activeEffort);
+            btn.disabled = !supportsReasoning;
+          });
+        }
+
+        if (!listEl) return;
+        const q = (
+          ($("magpie-model-search") && $("magpie-model-search").value) ||
+          ""
+        )
+          .trim()
+          .toLowerCase();
+
+        const groups = [
+          { key: "vertex", title: "Google Vertex AI", items: [] },
+          { key: "anthropic", title: "Anthropic (Vertex)", items: [] },
+          { key: "openai", title: "OpenAI", items: [] },
+          { key: "other", title: "Other / Custom", items: [] },
+        ];
+        const byKey = Object.fromEntries(groups.map((g) => [g.key, g]));
+
+        (d.models || []).forEach((m) => {
+          const pk = modelProviderKey(m);
+          if (magpieProviderFilter !== "all" && pk !== magpieProviderFilter)
+            return;
+          const hay =
+            `${m.id || ""} ${m.name || ""} ${m.model_target || ""} ${m.provider || ""}`.toLowerCase();
+          if (q && !hay.includes(q)) return;
+          (byKey[pk] || byKey.other).items.push(m);
+        });
+
+        let html = "";
+        groups.forEach((g) => {
+          if (!g.items.length) return;
+          html += `<div class="magpie-model-group">${escapeHtml(g.title)}</div>`;
+          g.items.forEach((m) => {
+            const isSel =
+              m.id === activeModel ||
+              (activeTarget && m.model_target === activeTarget);
+            const sub = [
+              m.model_target || m.provider || "",
+              m.verified ? "verified" : "",
+            ]
+              .filter(Boolean)
+              .join(" · ");
+            html += `<button type="button" class="magpie-model-row${isSel ? " active" : ""}" data-pick-model="${escapeHtml(m.id)}">
+              <span class="magpie-model-row-main">
+                <span class="magpie-model-row-title">${escapeHtml(m.name || m.id)}</span>
+                <span class="magpie-model-row-sub">${escapeHtml(sub)}</span>
+              </span>
+              ${isSel ? '<span class="magpie-model-check">&#10003;</span>' : ""}
+            </button>`;
+          });
+        });
+
+        if (!html && q) {
+          html = `<button type="button" class="magpie-model-row" data-pick-model="${escapeHtml(q)}">
+            <span class="magpie-model-row-main">
+              <span class="magpie-model-row-title">Use custom model "${escapeHtml(q)}"</span>
+              <span class="magpie-model-row-sub">Test through inference gateway and record on PlatformAgent</span>
+            </span>
+          </button>`;
+        } else if (!html) {
+          html = `<div class="empty-state" style="padding:24px 12px;">No models match this filter.</div>`;
+        }
+        listEl.innerHTML = html;
+      }
+
+      function closeMagpiePicker() {
+        const pop = $("magpie-model-popover");
+        const trig = $("magpie-model-trigger");
+        if (pop) pop.hidden = true;
+        if (trig) trig.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleMagpiePicker(forceOpen) {
+        const pop = $("magpie-model-popover");
+        const trig = $("magpie-model-trigger");
+        if (!pop || !trig) return;
+        const willOpen = forceOpen === true ? true : pop.hidden;
+        if (willOpen) {
+          closeMoreMenu();
+          renderMagpieModelPicker(lastModels);
+          pop.hidden = false;
+          trig.setAttribute("aria-expanded", "true");
+          const search = $("magpie-model-search");
+          if (search) {
+            search.value = "";
+            renderMagpieModelPicker(lastModels);
+            setTimeout(() => search.focus(), 10);
+          }
+        } else {
+          closeMagpiePicker();
+        }
+      }
+
+      function closeMoreMenu() {
+        const menu = $("more-menu");
+        const btn = $("btn-more-menu");
+        if (menu) menu.hidden = true;
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleMoreMenu() {
+        const menu = $("more-menu");
+        const btn = $("btn-more-menu");
+        if (!menu || !btn) return;
+        const willOpen = menu.hidden;
+        if (willOpen) {
+          closeMagpiePicker();
+          menu.hidden = false;
+          btn.setAttribute("aria-expanded", "true");
+        } else {
+          closeMoreMenu();
+        }
+      }
+
+      function setFlowOpen(open, persist) {
+        const panel = $("flow-panel");
+        const btn = $("btn-flow");
+        if (!panel || !btn) return;
+        panel.hidden = !open;
+        btn.classList.toggle("active", open);
+        if (persist) localStorage.setItem(FLOW_KEY, open ? "on" : "off");
+        if (open) renderFlowPanel();
+      }
+
+      function renderFlowPanel() {
+        const panel = $("flow-panel");
+        if (!panel) return;
+        const ins = lastInsights || {};
+        const model = ins.model || {};
+        const usage = ins.usage || {};
+        const cluster = ins.cluster || {};
+        const rel = lastRelease || {};
+        const repos =
+          (lastRepos && lastRepos.repositories) || ins.repositories || [];
+        const totalRepos =
+          (lastRepos &&
+            lastRepos.repositories &&
+            lastRepos.repositories.length) ||
+          ins.repositories_total ||
+          repos.length;
+        const forges = (lastRepos && lastRepos.forges) || [];
+        const st = lastStatusData || {};
+
+        const isStreaming =
+          (typeof pending !== "undefined" &&
+            (pending.centre || pending.side || Object.keys(bgWork || {}).some((sid) =>
+              Object.values(bgWork[sid] || {}).some((c) => c && c.state === "running")
+            ))) ||
+          false;
+        panel.classList.toggle("is-streaming", !!isStreaming);
+        const hub = $("flow-hub");
+        if (hub) hub.classList.toggle("flow-active", !!isStreaming);
+
+        const ingressSub = [
+          st.chat_platform ? st.chat_platform : "Console-only",
+          "Event watcher",
+        ].join(" · ");
+        setText("flow-ingress-sub", ingressSub);
+
+        const ver = rel.running ? `v${rel.running}` : "kube-agents";
+        setText("flow-hub-version", `${ver} · gVisor`);
+        setText(
+          "flow-hub-door",
+          gatewayDoor() ? "A2A Gateway" : "Hermes API",
+        );
+
+        const mName = model.name || (lastModels && lastModels.active_model) || "Not reported";
+        const mEffort = model.reasoning_level || (lastModels && lastModels.reasoning_level) || "";
+        setText(
+          "flow-model-detail",
+          mEffort ? `${mName} (${mEffort})` : mName,
+        );
+        const costTag =
+          usage && (usage.total_tokens || usage.spend_usd)
+            ? `${formatCount(usage.total_tokens)} · ${formatUSD(usage.spend_usd)}`
+            : model.provider || "inference";
+        setText("flow-model-tag", costTag);
+
+        const clusterWhere = [cluster.name, cluster.location]
+          .filter(Boolean)
+          .join(" · ");
+        setText("flow-cluster-detail", clusterWhere || "Current cluster");
+        const scopeSummary = lastScope && lastScope.summary;
+        const clusterTag =
+          scopeSummary && scopeSummary.total_clusters > 0
+            ? `${scopeSummary.ok_clusters}/${scopeSummary.total_clusters} clusters`
+            : cluster.project || "read-only";
+        setText("flow-cluster-tag", clusterTag);
+
+        const firstRepo = repos[0];
+        const firstForge = forges[0];
+        const gitopsDetail = firstRepo
+          ? firstRepo.repository +
+            (totalRepos > 1 ? ` +${totalRepos - 1}` : "")
+          : "No repo connected";
+        setText("flow-gitops-detail", gitopsDetail);
+        const forgeProvider =
+          (firstForge && firstForge.provider) ||
+          (firstRepo && firstRepo.provider) ||
+          "";
+        const gitopsTag = forgeProvider
+          ? `${forgeProvider} · PR-only`
+          : "PR-only";
+        setText("flow-gitops-tag", gitopsTag);
+
+        const statParts = [];
+        if (totalRepos)
+          statParts.push(`${totalRepos} repo${totalRepos === 1 ? "" : "s"}`);
+        if (skillUsage && skillUsage.size) statParts.push(`${skillUsage.size} active skill${skillUsage.size === 1 ? "" : "s"}`);
+        if (threads && threads.length) statParts.push(`${threads.length} thread${threads.length === 1 ? "" : "s"}`);
+        setText("flow-meta-stat", statParts.join(" · "));
+      }
+
+      if ($("btn-theme")) {
+        $("btn-theme").addEventListener("click", toggleTheme);
+      }
+      if ($("btn-flow")) {
+        $("btn-flow").addEventListener("click", () => {
+          const panel = $("flow-panel");
+          setFlowOpen(panel ? panel.hidden : true, true);
+        });
+      }
+      if ($("flow-close-btn")) {
+        $("flow-close-btn").addEventListener("click", () =>
+          setFlowOpen(false, true),
+        );
+      }
+      if ($("flow-route-model")) {
+        $("flow-route-model").addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleMagpiePicker(true);
+        });
+      }
+      if ($("flow-route-cluster")) {
+        $("flow-route-cluster").addEventListener("click", () => openRoster());
+      }
+      if ($("flow-route-gitops")) {
+        $("flow-route-gitops").addEventListener("click", () => openRepos());
+      }
+      if ($("magpie-model-trigger")) {
+        $("magpie-model-trigger").addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleMagpiePicker();
+        });
+      }
+      if ($("magpie-model-search")) {
+        $("magpie-model-search").addEventListener("input", () =>
+          renderMagpieModelPicker(lastModels),
+        );
+        $("magpie-model-search").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            const first = $("magpie-model-list").querySelector("[data-pick-model]");
+            if (first) first.click();
+          }
+        });
+      }
+      if ($("magpie-provider-rail")) {
+        $("magpie-provider-rail").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-prov]");
+          if (!btn) return;
+          magpieProviderFilter = btn.dataset.prov;
+          $("magpie-provider-rail")
+            .querySelectorAll("[data-prov]")
+            .forEach((b) => b.classList.toggle("active", b === btn));
+          renderMagpieModelPicker(lastModels);
+        });
+      }
+      if ($("magpie-effort-pills")) {
+        $("magpie-effort-pills").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-effort]");
+          if (!btn || btn.disabled) return;
+          const level = btn.dataset.effort;
+          if ($("header-reasoning-select")) $("header-reasoning-select").value = level;
+          switchReasoningLevel(level);
+        });
+      }
+      if ($("magpie-model-list")) {
+        $("magpie-model-list").addEventListener("click", (e) => {
+          const row = e.target.closest("[data-pick-model]");
+          if (!row) return;
+          const id = row.dataset.pickModel;
+          closeMagpiePicker();
+          if ($("header-model-select")) $("header-model-select").value = id;
+          switchModel(id);
+        });
+      }
+      if ($("magpie-custom-model-btn")) {
+        $("magpie-custom-model-btn").addEventListener("click", () => {
+          closeMagpiePicker();
+          switchModel("__custom__");
+        });
+      }
+      if ($("btn-more-menu")) {
+        $("btn-more-menu").addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleMoreMenu();
+        });
+      }
+      if ($("more-menu")) {
+        $("more-menu").addEventListener("click", (e) => {
+          if (e.target.closest("#btn-feedback, #btn-bugs, [data-export]")) {
+            closeMoreMenu();
+          }
+        });
+      }
+      document.addEventListener("click", (e) => {
+        if (
+          $("magpie-model-popover") &&
+          !$("magpie-model-popover").hidden &&
+          !e.target.closest("#magpie-model-wrap")
+        ) {
+          closeMagpiePicker();
+        }
+        if (
+          $("more-menu") &&
+          !$("more-menu").hidden &&
+          !e.target.closest("#more-menu-wrap")
+        ) {
+          closeMoreMenu();
+        }
+      });
+
+      applyTheme(resolveThemePreference());
+      window.addEventListener("storage", (e) => {
+        if (e.key === THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) {
+          applyTheme(e.newValue);
+        }
+      });
+      const storedFlow = localStorage.getItem(FLOW_KEY);
+      setFlowOpen(storedFlow ? storedFlow === "on" : window.innerWidth >= 1024, false);
 
       loadPinned();
       applyDensity(localStorage.getItem(DENSE_KEY) === "on");

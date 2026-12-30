@@ -3613,3 +3613,32 @@ console.log(JSON.stringify(out.map((v) => typeof v + ":" + v)));
 		t.Fatalf("readErrorText = %s, want %s", got, want)
 	}
 }
+
+func TestPageThemeModelPopoverAndFlowPanel(t *testing.T) {
+	page := pageSource(t)
+	for _, want := range []string{
+		`[data-theme="dark"]`,
+		`@media (prefers-color-scheme: dark)`,
+		`id="btn-theme"`,
+		`id="btn-flow"`,
+		`id="flow-panel"`,
+		`id="magpie-model-trigger"`,
+		`id="magpie-model-popover"`,
+		`id="magpie-model-search"`,
+		`id="magpie-effort-pills"`,
+		`id="btn-more-menu"`,
+		`id="more-menu"`,
+		"renderMagpieModelPicker(data)",
+		"renderFlowPanel()",
+	} {
+		if !strings.Contains(page, want) {
+			t.Errorf("index.html is missing %q", want)
+		}
+	}
+	releaseBlock := pageSnippet(t, "function releaseStatusLabel(r)", "\n      }")
+	for _, hex := range []string{"#fef7e0", "#f3e8fd", "#e6f4ea", "#e8f0fe", "#f1f3f4"} {
+		if strings.Contains(releaseBlock, hex) {
+			t.Errorf("releaseStatusLabel hardcodes light-only colour %q instead of a CSS variable", hex)
+		}
+	}
+}
